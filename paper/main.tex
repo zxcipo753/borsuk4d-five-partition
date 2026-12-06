@@ -19,7 +19,7 @@
 \newcommand{\one}{\mathbf 1}
 \newcommand{\RightStart}{0.3795}
 \newcommand{\LeftEnd}{0.5553235072}
-\newcommand{\PartStart}{0.3739}
+\newcommand{\PartStart}{0.373}
 \newcommand{\PartStrong}{0.378}
 \newcommand{\StrongStart}{0.383}
 \title[Five-partitions in four dimensions]{Five-partitions of sets in four dimensions\\
@@ -70,7 +70,7 @@ Let $X\subset\RR^4$ have diameter one and minimum enclosing radius $R$.
 Put $R_L=\LeftEnd$ and $R_{99}=0.5485079705$. Then
 \[
 \begin{aligned}
- d_5(X)&<1     &&\text{if } R\le R_L \text{ or } R^2\ge 3739/10000=\PartStart,\\
+ d_5(X)&<1     &&\text{if } R\le R_L \text{ or } R^2\ge 373/1000=\PartStart,\\
  d_5(X)&<0.99  &&\text{if } R\le R_{99} \text{ or } R^2\ge 189/500=\PartStrong .
 \end{aligned}
 \]
@@ -80,7 +80,8 @@ The obstruction near the tetrahedral radius comes from a four-contact
 face with long edges. The cone on its negative can contain both ends
 of a unit chord. The ProofAtlas account \cite{ProofAtlas} reports a
 five-partition for $R^2\ge303/800$ using directed interval arithmetic.
-Our lower endpoint improves this value by $97/20000=0.00485$. Section~\ref{sec:faces} gives a rational polyhedral
+The difference is $97/20000=0.00485$ at the intermediate bound
+$3739/10000$ and $23/4000=0.00575$ at our lower endpoint. Section~\ref{sec:faces} gives a rational polyhedral
 test for the reflected cones and a second partition for the full
 lens whenever the first test fails on a facet. This alternative
 also applies to four contacts just below $3/8$. At small radius,
@@ -265,7 +266,8 @@ The variance identity $h^2+|b|^2=r-3/8+S/16$ gives
  \min\left(\sum_jd_j,16(h_1^2+B^2-l+3/8)\right).
 \]
 Both $m$ and $D_0$ may be decreased to the upper bound on $S$
-before evaluating $E$. The intervals of heights need only cover
+before evaluating $E$. On $[0.373,0.3739]$ we also use
+$m\le177/1000$ from Lemma~\ref{lem:facetnorm}. The heights need only cover
 \[
  \max(0,l-3/8-B^2)\le h^2\le u-3/8+\sum d_j/16 .
 \]
@@ -319,12 +321,14 @@ vertex comparisons suffice for all points of each piece.
 \subsection{Assembly of the radius intervals}
 \label{sec:faceassembly}
 \begin{proof}[Proof of Theorem~\ref{th:facetcover}]
-Each row below uses all ten nonempty graph patterns. The first two
-use the same cut points and sixteen height intervals. All coefficients
-are evaluated anew at the endpoints of the indicated band.
+Each row uses ten nonempty graph patterns. The rows starting at
+$0.3739$ and $0.374$ share cut points and sixteen height intervals.
+The lowest band uses eighteen intervals and $K=8$ for every cone.
+All coefficients are evaluated on the indicated band.
 \[
 \begin{array}{ccc|rrrrrr}
  l&u&d&d_1&d_2&d_3&d_4&d_5&d_6\\ \hline
+0.373 & 0.3739 & 1 & 0.148 & 0.074 & 0.050 & 0.037 & 0.027 & 0.021\\
 0.3739 & 0.374 & 1 & 0.133 & 0.067 & 0.047 & 0.036 & 0.026 & 0.021\\
 0.374 & 0.375 & 1 & 0.133 & 0.067 & 0.047 & 0.036 & 0.026 & 0.021\\
 0.375 & 0.37868 & 1 & 0.103 & 0.051 & 0.036 & 0.027 & 0.018 & 0.015\\
@@ -332,45 +336,44 @@ are evaluated anew at the endpoints of the indicated band.
 0.379 & 0.38021 & 0.99 & 0.038 & 0.02 & 0.014 & 0.0105 & 0.008 & 0.0065
 \end{array}
 \]
-The next table gives the largest vertex-pair bound in each comparison,
-rounded upward to nine decimal places. The graph realizes the cone
-maximum. The height interval and color realize the chamber maximum.
-The rows with empty edge graph use cones alone, up to $r=2/5$.
+Each squared bound is the largest vertex comparison, rounded upward.
+The graph, or height and color, gives an attaining case. Empty graphs
+denote the pure-cone bands ending at $2/5$.
 
 \begin{center}
 \small
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}r r l r c l@{}}
 $l$ & Cone bound & Graph & Chamber bound & Height $[h_0,h_1]$ & Color\\ \hline
+$0.373$ & $0.999604142$ & $2K_2$ & $0.999892900$ & $[.140,.146]$ & peripheral\\
 $0.3739$ & $0.995431881$ & one edge & $0.999958848$ & $[.125,.130]$ & central\\
 $0.374$ & $0.994081475$ & one edge & $0.999996787$ & $[.130,.135]$ & peripheral\\
 $0.375$ & $0.997040425$ & $K_4-e$ & $0.999717179$ & $[.040,.080]$ & peripheral\\
-$0.37867966$ & $0.999999953$ & empty & & & \\
+$0.37867966$ & $0.999999953$ & empty & & & facet cone \\
 \hline
 $0.378$ & $0.975943238$ & one edge & $0.979858355$ & $[.075,.083]$ & central\\
 $0.379$ & $0.977064782$ & one edge & $0.979788944$ & $[0,.061]$ & peripheral\\
-$0.38021$ & $0.979978622$ & empty & & &
+$0.38021$ & $0.979978622$ & empty & & & facet cone
 \end{tabular}
 \end{center}
 
-For target one the closed bands join at $187/500$ and $3/8$.
+The unit-target bands join at $0.3739$, $187/500$ and $3/8$.
 The band ending at $9467/25000$ overlaps the pure-cone band by
 $17/50000000$. For target $0.99$ the joins are $0.379$ and $0.38021$.
 For four contacts positively spanning zero, $h=0$. With $v=3/8-r$,
-the deficit estimate in the proof of Proposition~\ref{prop:tetra} gives
+Proposition~\ref{prop:tetra}'s deficit estimate gives
 \[
- \delta_{(j)}\le S/j,\qquad
- S\le\frac{v}{(1/4-6v)(1/4+2v)}
- \le\frac{27500}{1534637}<0.01792 .
+ \delta_{(j)}\le S/j,\qquad S\le\frac{v}{(1/4-6v)(1/4+2v)} .
 \]
-The last bound is evaluated at $r=3739/10000$ and meets all six
-thresholds. At $3/8$ all six deficits vanish in the four-contact
-case. The chamber proof uses the entire normal projection of the
-enclosing ball, so it partitions the full four-contact lens as well.
+This increasing function of $v$ gives $S\le27500/1534637<0.01792$
+at $r=0.3739$ and $S\le500/15113<0.0331$ at $r=0.373$. Each bound
+meets its row of thresholds. At $3/8$ the four-contact deficits vanish.
+The chamber proof covers the entire normal projection of the enclosing
+ball and hence the whole four-contact lens.
 \end{proof}
 
-\subsection{Two barriers below the certified band}\label{sec:barriers}
-Widen the first band to $[0.3738,0.374]$ while retaining its cuts.
+\subsection{Limits of the original thresholds}\label{sec:barriers}
+Widen $[0.3739,0.374]$ to $[0.3738,0.374]$ while retaining its cuts.
 On $1/8\le h\le13/100$ a central outer-polytope vertex has gap
 coordinates approximately $(0.024309,0.686873,0.015943)$ and normal
 coordinate $-0.151441$. Reversing its four horizontal coordinates
@@ -417,10 +420,33 @@ $-\varepsilon\sum_{i=1}^4 a_i$ for sufficiently small
 $\varepsilon>0$ gives positive cone coefficients and preserves the
 unit distance and every strict lens inequality.
 \end{proof}
-Subdividing the chamber or adding tangent planes can improve its
-outer bound. At $r=0.373$, any extension using this strategy must
-also change the rule that accepts a facet on the strength of one
-edge deficit of $0.133$.
+At $r=0.373$ the one-edge rule with threshold $0.133$ would accept
+this cone. The lowest band instead requires $0.148$ on a single edge.
+The example has zeros for its other five deficits, so this facet
+passes to the chamber partition.
+
+The larger deficit thresholds widen the chamber's polar-frame error
+bound. The following estimate restores enough room for the peripheral
+color. On $[0.373,0.3739]$ we split the height ranges $[0.065,0.085]$
+and $[0.095,0.100]$ at their midpoints and choose rational score
+planes and tangencies separately on the eighteen intervals.
+
+\begin{lemma}\label{lem:facetnorm}
+If the ordered deficits are bounded by the first row of the table in
+Section~\ref{sec:faceassembly}, then $\|PDP\|<177/1000$.
+\end{lemma}
+\begin{proof}
+In decreasing order $e_1,\ldots,e_6$ the deficits belong to the
+box $0\le\delta_{e_j}\le d_j$. Relabeling sites acts orthogonally on
+$\one^\perp$ and freely on the edge orders, leaving $6!/4!=30$
+representatives. The columns $(1,1,-1,-1)/2$, $(1,-1,1,-1)/2$,
+$(1,-1,-1,1)/2$ of $U$ form an orthonormal basis of $\one^\perp$.
+At each of the $2^6$ corners of each box the verifier checks the
+three leading principal minors of $(177/1000)I_3\pm U^TDU$ for
+both signs. All are positive after clearing denominators. The two
+matrices depend affinely on the deficits. By convexity they remain
+positive definite throughout the box, giving the claimed norm bound.
+\end{proof}
 
 \section{A one-variable polynomial at large radius}\label{sec:polynomial}
 Write $g=1-2r$, $U=g/2$, $\delta_{ij}=1-|a_i-a_j|^2$ for $i\ne j$,
@@ -2313,32 +2339,35 @@ rests on halfspace clipping alone. All distance comparisons use
 homogeneous integer coordinates. Section~\ref{sec:faces} supplies the
 covering and rearrangement arguments.
 
-For the mixed bands the following counts sum over all ten graph
-patterns and over both chamber colors. The cuts are counted at their
-listed supporting points, before the normal coordinate is split by sign.
-\[
-\begin{array}{c|rr|r|rr}
- &\multicolumn{2}{c|}{\text{cones}}&&\multicolumn{2}{c}{\text{chambers}}\\
- l&\text{vertices}&\text{cuts}&\text{heights}&\text{vertices}&\text{cuts}\\ \hline
-0.3739 & 6660 & 998 & 16 & 5727 & 1647\\
-0.374 & 6636 & 998 & 16 & 5722 & 1647\\
-0.375 & 6596 & 1008 & 5 & 1528 & 464\\
-0.378 & 6615 & 1004 & 9 & 2918 & 813\\
-0.379 & 6678 & 1004 & 5 & 1544 & 497
-\end{array}
-\]
-For example, on $3/8\le r\le0.37868$ the five chamber scores
-$\sigma z+\gamma\cdot g-c$ all have $\sigma=1$. Their coefficients are
-\[
-\begin{array}{cc|rrrr}
- h_0&h_1&\gamma_1&\gamma_2&\gamma_3&c\\ \hline
- 0&0.04&0&0&0&-0.17\\
- 0.04&0.08&0.7513&0.7676&0.5501&0.37239\\
- 0.08&0.10&0.7617&0.7461&0.5326&0.36258\\
- 0.10&0.12&0.8088&0.7367&0.5614&0.36308\\
- 0.12&0.14&0.9646&0.7136&0.5404&0.35301
-\end{array}
-\]
+The counts on the left sum over ten cone patterns and both chamber
+colors. A supporting point is counted before splitting by the sign of
+$z$. On the right are the scores $z+\gamma\cdot g-c$ for
+$3/8\le r\le0.37868$.
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}[t]{@{}r|rr|r|rr@{}}
+&\multicolumn{2}{c|}{Cones}&&\multicolumn{2}{c}{Chambers}\\
+$l$ & Vertices & Cuts & Heights & Vertices & Cuts\\ \hline
+$.373$  & 6720 & 998  & 18 & 6705 & 1916\\
+$.3739$ & 6660 & 998  & 16 & 5727 & 1647\\
+$.374$  & 6636 & 998  & 16 & 5722 & 1647\\
+$.375$  & 6596 & 1008 & 5  & 1528 & 464\\
+$.378$  & 6615 & 1004 & 9  & 2918 & 813\\
+$.379$  & 6678 & 1004 & 5  & 1544 & 497
+\end{tabular}
+\hfil
+\begin{tabular}[t]{@{}rr|rrrr@{}}
+\multicolumn{2}{c|}{Height}&\multicolumn{4}{c}{Score coefficients}\\
+$h_0$ & $h_1$ & $\gamma_1$ & $\gamma_2$ & $\gamma_3$ & $c$\\ \hline
+$0$   & $.04$ & $0$     & $0$     & $0$     & $-.17$\\
+$.04$ & $.08$ & $.7513$ & $.7676$ & $.5501$ & $.37239$\\
+$.08$ & $.10$ & $.7617$ & $.7461$ & $.5326$ & $.36258$\\
+$.10$ & $.12$ & $.8088$ & $.7367$ & $.5614$ & $.36308$\\
+$.12$ & $.14$ & $.9646$ & $.7136$ & $.5404$ & $.35301$
+\end{tabular}
+\end{center}
 \smallskip
 \noindent\emph{Metric certificates.}
 The scalar bounds of Section~\ref{sec:matrix} are rounded outwards.

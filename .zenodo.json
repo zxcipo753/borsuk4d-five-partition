@@ -19,7 +19,7 @@
       "affiliations": []
     }
   ],
-  "description": "A diameter-one subset of Euclidean four-space admits five parts of diameter below one when its circumradius R satisfies R <= 0.5553235072 or R^2 >= 3739/10000 = 0.3739. Diameters below 0.99 hold for R <= 0.5485079705 or R^2 >= 189/500. At large radius the partition covers the whole contact lens. Five contacts are forced for R^2 > 3/8. Both four- and five-contact minimal representations at equality are covered. Regular tetrahedral facets give an interior unit-chord obstruction for 3/8 < R^2 < (5 - 3 sqrt(2))/2 and a closed-cone obstruction at equality. The sufficient pure-cone threshold is 18933983/50000000.",
+  "description": "A diameter-one subset of Euclidean four-space admits five parts of diameter below one when its circumradius R satisfies R <= 0.5553235072 or R^2 >= 373/1000 = 0.373. Diameters below 0.99 hold for R <= 0.5485079705 or R^2 >= 189/500. At large radius the partition covers the whole contact lens. Five contacts are forced for R^2 > 3/8. Both four- and five-contact minimal representations at equality are covered. Regular tetrahedral facets give an interior unit-chord obstruction for 3/8 < R^2 < (5 - 3 sqrt(2))/2 and a closed-cone obstruction at equality. The sufficient pure-cone threshold is 18933983/50000000.",
   "keywords": [
     "Borsuk's problem",
     "circumradius",
@@ -27,5 +27,5 @@
     "constant width",
     "diameter partition"
   ],
-  "notes": "Version 3.1.0 extends the four- and five-contact lens partition from squared circumradius 0.374 down to 0.3739 and raises the included small-radius bounds to 0.5553235072 and 0.5485079705. A facet with a single squared-edge deficit of 0.133 exhibits a unit chord at squared radius 0.373. A separate vertex pair locates the loss in the central outer polytope on the unsplit band [0.3738,0.374]."
+  "notes": "Version 3.1.0 lowers the full four- and five-contact lens threshold from squared radius 0.374 to 0.373 and raises the included small-radius bounds to 0.5553235072 and 0.5485079705. At squared radius 0.373 a facet with a single squared-edge deficit of 0.133 contains a unit chord in its reflected cone. Larger edge-deficit thresholds, a spectral bound for the tetrahedral frame and a finer height partition cover these configurations."
 }
