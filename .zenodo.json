@@ -1,0 +1,28 @@
+{
+  "title": "Five-partitions of sets in four dimensions with prescribed circumradius",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-06",
+  "version": "1.0.0",
+  "language": "eng",
+  "license": "CC-BY-4.0",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    }
+  ],
+  "description": "We construct partitions of diameter-one sets X in R^4 into five parts of strictly smaller diameter whenever the circumradius R satisfies R < sqrt(6162498162000/19998023013011) = 0.5551174371... or R^2 >= 0.381 (and d_5(X) < 0.99 for R <= 0.5485 or R^2 >= 0.383). In the forced five-contact strip 3/8 < R^2 < 0.381, we characterize all admissible contact metrics as a 162-basis degree polytope, establish sharp common-contraction thresholds and continuous weight neighborhoods for equal and nearly equal contact weights (down to the exact cubic root r_b = 0.3668343270649...), prove sharp minimum-weight and shortest-edge bounds with uniform five-partitions and quantitative stability tubes, construct explicit barriers for line-centered covers, Voronoi cells, signed support templates, and fixed fan portfolios, and determine the exact Voronoi cell diameter (sqrt(10)-sqrt(2))/2 of the four-dimensional regular Reuleaux simplex.",
+  "keywords": [
+    "Discrete geometry",
+    "Borsuk's problem",
+    "Circumradius",
+    "Contact simplex",
+    "Constant width",
+    "Diameter partition"
+  ]
+}
