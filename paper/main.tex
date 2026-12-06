@@ -2,7 +2,7 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={Five-partitions of sets in four dimensions with prescribed circumradius},
- pdfauthor={Qian Peng and Peiwei Wu},pdfsubject={Five-partitions with prescribed circumradius, version 2.0.0}}
+ pdfauthor={Qian Peng and Peiwei Wu},pdfsubject={Five-partitions with prescribed circumradius, version 3.0.0}}
 \setlength{\textwidth}{6in}
 \setlength{\oddsidemargin}{0.25in}
 \setlength{\evensidemargin}{0.25in}
@@ -18,7 +18,9 @@
 \newcommand{\conv}{\mathop{\rm conv}}
 \newcommand{\one}{\mathbf 1}
 \newcommand{\RightStart}{0.3795}
-\newcommand{\LeftEnd}{0.55532339}
+\newcommand{\LeftEnd}{0.55532350}
+\newcommand{\PartStart}{0.374}
+\newcommand{\PartStrong}{0.378}
 \newcommand{\StrongStart}{0.383}
 \title[Five-partitions in four dimensions]{Five-partitions of sets in four dimensions\\
 with prescribed circumradius}
@@ -31,26 +33,23 @@ Peiwei Wu, ORCID \href{https://orcid.org/0009-0008-3096-1669}{\mbox{0009-0008-30
 \subjclass[2020]{Primary 52C17; Secondary 52A20, 52B55}
 \keywords{Borsuk's problem, circumradius, contact simplex, constant width,
 diameter partition}
-\date{Version 2.0.0, December 6, 2026}
+\date{6 December 2026}
 \begin{document}
 \begin{abstract}
-Let $X$ be a set of diameter one in Euclidean four-space, and let $R$
-be its circumradius. We construct partitions into five sets of smaller
-diameter when $R\le\LeftEnd$ or $R^2\ge\RightStart$. In the latter
-range five open balls of radius $1/2$ suffice. For $R^2\ge0.386014$ a one-variable
-polynomial sign test gives a shorter proof. For contacts of weights
-$(9,9,10,11,11)/50$ we cover every admissible lens from the
-tetrahedral radius onwards. Some of these lenses contain a point
-farther than $1/2$ from every contact line. For a second asymmetric
-weight vector, one directional support gives parts of diameter below
-$0.999751$ throughout its admissible range above $3/8$. For an edge of squared
-length $s$, five parts suffice within $3.5\cdot10^{-5}$ of the sharp
-upper bound $(3-s)/(8-3s)$ on $R^2$. A weighted contraction of the
-edge treats $s\le0.054$ throughout $R^2\ge3/8$. At $R^2=3/8$
-it also treats every contact pair of total weight at most $0.2536$. At Jung's bound the five Voronoi cells of the
-regular Reuleaux simplex have exact diameter
-$(\sqrt{10}-\sqrt{2})/2$. The proofs combine contact identities and
-directional widths with finite rational certificates.
+Let $X$ have diameter one in Euclidean four-space and circumradius
+$R$. We prove that $X$ admits a partition into five sets of smaller
+diameter whenever $R^2\ge\PartStart$. This includes the full range
+$R^2>3/8$ in which the minimum enclosing sphere requires five
+contacts. In fact the intersection of the enclosing ball and the
+unit balls about the contacts admits such a partition. We first
+test the five cones on the reflected facets of a contact simplex.
+When one facet fails the test, its six edge deficits determine a
+tetrahedral frame. A cut in the ordered horizontal coordinates
+defines one central part and four parts indexed by contact labels.
+The same method gives diameters below $0.99$ when
+$R^2\ge\PartStrong$. At the other end, five parts suffice for
+$R<0.5553235065\ldots$. The finite bounds in the proofs have
+integer and rational certificates.
 \end{abstract}
 \maketitle
 
@@ -68,27 +67,34 @@ Here the circumradius distinguishes two ranges in which five suffice.
 
 \begin{theorem}\label{th:main}
 Let $X\subset\RR^4$ have diameter one and minimum enclosing radius $R$.
-Put $R_L=\sqrt{30838030240000/99998775830997}=0.5553233990\ldots$.
-Then $d_5(X)<1$ if $R<R_L$ or $R^2\ge\RightStart$.
-Moreover $d_5(X)<0.99$ if $R\le0.5485$ or $R^2\ge\StrongStart$.
+Define $R_L$ and $R_{99}$ by
+\[
+ R_L^2=\frac{308380302400000000000000}{999987371290886611946347},
+ \qquad R_{99}^2=\frac{364031222500}{1209964837267}.
+\]
+Thus $R_L=0.5553235065\ldots$ and $R_{99}=0.5485079699\ldots$.
+Then $d_5(X)<1$ if $R<R_L$ or $R^2\ge\PartStart$.
+Moreover $d_5(X)<0.99$ if $R<R_{99}$ or $R^2\ge\PartStrong$.
 \end{theorem}
 
-The constructions use different information about $X$. At small radius
-we orient ten directions using the support function. A choice of
-one-sided width bounds selects a piecewise affine partition. At large
-radius the points at which $X$ meets its smallest enclosing sphere
-provide the centers of five unit balls containing $X$. We cover their
-intersection with the enclosing ball by five smaller balls. At the
-tetrahedral transition, information about one further directional
-width gives a partition even when a fixed nearest-contact rule
-contains a diameter chord.
+The obstruction near the tetrahedral radius comes from a four-contact
+face with long edges. The cone on its negative can contain both ends
+of a unit chord. The ProofAtlas account \cite{ProofAtlas} reports a
+dual-normal partition through $R^2=303/800$, using directed interval
+arithmetic. Section~\ref{sec:faces} gives a rational polyhedral
+test for the reflected cones and a second partition for the full
+lens whenever the first test fails on a facet. This alternative
+also applies to four contacts just below $3/8$. At small radius,
+three zeros of an odd support function orient a different
+partition.
 
 Arman, Bondarenko, Prymak and Radchenko \cite{ABPR} used contracted
 contacts as ball centers and covered the remaining points separately.
 Chalmers \cite[Proposition 2]{Chalmers} used five such balls and
-excluded a diameter pair from the remainder. To dispense with the
-sixth part, one has to exclude even a single remaining point.
-Section~\ref{sec:polynomial} bounds its squared norm by inverting
+excluded a diameter pair from the remainder. For a cover by five open balls, one must exclude even a single
+remaining point. We obtain such covers for $r\ge\RightStart$, and
+for open balls of radius $0.99/2$ when $r\ge\StrongStart$.
+Section~\ref{sec:polynomial} bounds the squared norm of a missed point by inverting
 the contact covariance. Section~\ref{sec:matrix} identifies the contact metrics at fixed
 weights as a polytope of edge weights with prescribed degrees.
 Its positive definite tests retain individual edge deficits when a
@@ -118,6 +124,242 @@ Below this threshold both four and five contacts can occur. Throughout,
 denotes the contact lens. A five-ball cover of $L$ by open balls of
 radius $d/2$ gives $d_5(X)<d$. Indeed the distance to the nearest
 center has a maximum on $L$ strictly below $d/2$.
+
+\section{Reflected facets and a tetrahedral partition}\label{sec:faces}
+
+Four contacts with six edges close to one create a specific difficulty
+for a radial partition. In the cone spanned by their negatives, two
+opposite edge midpoints can give a unit chord. We use the five cones
+as long as the edge deficits bound the diameter in every cone. As soon
+as this test fails on one facet, the four contacts on that facet
+determine a different partition of the entire lens.
+
+\begin{theorem}\label{th:facetcover}
+Suppose that five affinely independent contacts positively span zero.
+Their contact lens has a partition into five sets of diameter less
+than one for $\PartStart\le r\le2/5$, and less than $0.99$ for
+$\PartStrong\le r\le2/5$. The same unit-diameter conclusion applies
+to the four-contact lens on $[\PartStart,3/8]$ when the four contacts
+positively span zero.
+\end{theorem}
+
+\subsection{A distance bound on a reflected facet}
+The radial projections of the facets of $\conv(-a_1,\ldots,-a_5)$
+cover the sphere. In the cone on one such facet write
+$x=-\sum_{i=1}^4 t_i a_i$, with $t_i\ge0$, and put
+$k=\sum t_i$, $q=|x|^2$. Let $l\le r\le u$. If
+$0\le e_{ij}\le\delta_{ij}=1-|a_i-a_j|^2$, define
+\[
+ G_{ii}=l,\qquad G_{ij}=l-\tfrac12+\tfrac12 e_{ij}\quad (i\ne j).
+\]
+We use only positive definite choices of $G$. The true Gram matrix
+dominates $G$ entry by entry. The signs of the coefficients give
+\begin{equation}\label{eq:facet-lift}
+ t^TGt\le q\le u,\qquad q+2(Gt)_i\le 1-l,\qquad
+ (k+2)q\le(1-l)k .
+\end{equation}
+For the last inequality multiply the four true ball inequalities by
+$t_i$ and add, using the true Gram matrix before taking the bound.
+For another point with coefficients $w$ and squared norm $q'$,
+\[
+               |x-x'|^2\le q+q'-2t^TGw .
+\]
+This expression is affine in each of $(t,q)$ and $(w,q')$ separately.
+
+Here is the finite outer polytope used in each comparison. Choose
+an integer $K$ with $K^2\min_{\sum t_i=1,\,t_i\ge0}t^TGt\ge u$,
+so that $k\le K$. To compute the minimum it suffices to inspect
+the fifteen nonempty coordinate supports. On a support $I$ the
+stationary point is proportional to $G_I^{-1}\one$, with value
+$(\one^TG_I^{-1}\one)^{-1}$ when its entries are nonnegative.
+Start with $k\le K$, $t\ge0$ and $0\le q\le u$. Keep the linear
+ball inequalities in \eqref{eq:facet-lift}. For rational $v$ and
+$s\ge0$ use the two supporting inequalities
+\[
+ 2v^TGt-v^TGv\le q,\qquad
+ (s+2)^2q\le(1-l)(2k+s^2).
+\]
+They follow from positive definiteness and the concavity of
+$k/(k+2)$. It now suffices to test pairs of vertices. When the
+off-diagonal entries of $G$ agree, sort the four coefficients of
+each point separately. The reverse ordering of the second point
+minimizes the cross term by rearrangement. Here the diagonal
+exceeds the common off-diagonal entry.
+
+For example, setting all $e_{ij}=0$ gives $d_5(L)<1$ on
+$[0.37867966,2/5]$ with 50 supporting inequalities and 179
+vertices in the ordered chamber. At target $0.99$ the corresponding
+figures on $[0.38021,2/5]$ are 44 and 173. The following example
+explains why a different rule is needed close to $3/8$.
+
+\begin{proposition}\label{prop:facetchord}
+For $3/8<r<5/2-3\sqrt2/2$, a contact simplex and a unit chord in
+the interior of one reflected facet cone occur in a diameter-one set
+of circumradius $\sqrt r$.
+\end{proposition}
+\begin{proof}
+Put a regular unit tetrahedron $a_1,\ldots,a_4$ at height
+$h=\sqrt{r-3/8}$, centered on the normal axis, and put the fifth
+contact at $-\sqrt r\,e_4$. Their barycentric relation has positive
+weights. On this interval the distances from the fifth contact to
+the first four have square $2r+2\sqrt r\,h<1$. For
+$m=(a_1+a_2)/2$ and $n=(a_3+a_4)/2$, take
+$x=-\sqrt2\,m$ and $y=-\sqrt2\,n$. Then $|x-y|=1$.
+The largest squared distance from either point to the four contacts
+is $r+(2+2\sqrt2)(r-1/4)<1$. Both points have squared norm
+$2(r-1/4)<r$, and their squared distances to the fifth contact
+are at most $3r-1/2<1$. Adding the same sufficiently small negative
+multiple of $\sum_{i=1}^4a_i$ to the two points puts them in the
+interior of the cone and preserves all strict inequalities.
+The five contacts determine the original enclosing ball.
+\end{proof}
+
+\subsection{A partition when a facet has small deficits}
+Fix decreasing thresholds $d_1,\ldots,d_6$ for the six deficits on
+a facet. If at least $j$ edges have deficit at least $d_j$, put
+$e_{ik}=d_j$ on any $j$ such edges and zero elsewhere. Up to
+permutation of four vertices, the numbers of nonempty edge patterns
+of sizes one through six are $1,2,3,2,1,1$. We check all ten
+comparisons above. If every facet meets one comparison, its
+reflected cone gives the required bound. Otherwise choose a facet
+whose decreasingly ordered deficits satisfy $\delta_{(j)}<d_j$
+for every $j$. All subsequent estimates allow equality.
+
+Write $h\ge0$ for the height of its affine span and $P=I-\one\one^T/4$.
+Use $P\RR^4$ for the three horizontal coordinates, in the polar
+frame of Lemma~\ref{lem:tangent}. Put $D_{ij}=\delta_{ij}$
+off the diagonal and $D_{ii}=0$, $M=PDP$, $S=\sum_{i<j}\delta_{ij}$.
+The horizontal part of contact $i$ is
+\begin{equation}\label{eq:facetpolar}
+ \frac{Pe_i}{\sqrt2}+
+ \frac{P(D e_i+D\one/4)}{2\sqrt2}+\rho_i,\qquad |\rho_i|\le E .
+\end{equation}
+If $\|M\|\le m<1$ and $|PD\one|\le D_0$, the proof of that lemma gives
+\[
+ E=\frac{\sqrt{3/8}\,m^2}{2(1+\sqrt{1-m})^2}
+     +\frac{\sqrt2\,D_0}{8}\big((1-m)^{-1/2}-1\big).
+\]
+We may take $m$ to be the minimum of $\sum d_j$, $2d_1$ and
+$(2\sum d_j^2)^{1/2}$. For the middle bound, the positive and
+negative parts of a zero-sum unit vector each have coordinate sum
+in absolute value at most one. Bounding separately the positive
+and negative products in its quadratic form gives the result.
+For $D_0$ take $(d_1^2+d_2^2+d_3^2)^{1/2}$. Indeed the three
+vectors $P(e_1+e_j)$, $j=2,3,4$, are orthonormal, and the
+coordinates of $PD\one$ are the differences of opposite edge
+deficits.
+
+If $h_0\le h\le h_1$, the in-plane displacement $b$ of the
+arithmetic centroid satisfies $|b|\le B=\sqrt2 D_0/(8\sqrt{1-m})$.
+The variance identity $h^2+|b|^2=r-3/8+S/16$ gives
+\[
+ \max(0,16(h_0^2-u+3/8))\le S\le
+ \min\left(\sum_jd_j,16(h_1^2+B^2-l+3/8)\right).
+\]
+Both $m$ and $D_0$ may be decreased to the upper bound on $S$
+before evaluating $E$. The intervals of heights need only cover
+\[
+ \max(0,l-3/8-B^2)\le h^2\le u-3/8+\sum d_j/16 .
+\]
+
+Write a point as $x=(y/\sqrt2,z)$, where $\sum y_i=0$. Relabel
+temporarily so that $y_1\le y_2\le y_3\le y_4$. In the nonnegative
+gap coordinates $g_j=y_{j+1}-y_j$ the transformation is
+\[
+ 4y=Cg,\qquad
+ C=\begin{pmatrix}-3&-2&-1\\1&-2&-1\\1&2&-1\\1&2&3\end{pmatrix}.
+\]
+Average the contact inequalities for the first $k$ indices,
+$1\le k\le4$. Substitution of \eqref{eq:facetpolar} gives
+\begin{align*}
+ |x|^2 &\le 1-l+2hz+\frac1k\sum_{i\le k}y_i
+              +\sum_{j<t} A_{jt}(y)\delta_{jt}+2\sqrt u\,E,\\
+ A_{jt}(y)&=\tfrac12\left(
+   \frac{\mathbf1_{j\le k}y_t+\mathbf1_{t\le k}y_j}{k}
+                  +\frac{y_j+y_t}{4}\right).
+\end{align*}
+For each column $y=C e_i/4$, sort the six coefficients $A_{jt}$
+in decreasing order. Their scalar product with the deficits is at
+most the maximum with the deficits in that order by rearrangement.
+Fill the successive capacities $d_j$ greedily, up to the upper
+bound on $S$ for positive coefficients and to meet the lower bound
+on $S$ thereafter. This is the maximum on the larger box with
+these sum constraints. Add the average of the first $k$ coordinates
+of $y$ to obtain $L_{ki}$. Nonnegativity of the gaps gives
+\[
+ |x|^2\le 1-l+2h_\pm z+L_k g+2\sqrt u\,E,\qquad |x|^2\le u,
+\]
+where $h_\pm=h_1$ on $z\ge0$ and $h_0$ on $z\le0$. All bounds
+are uniform under permutation of the physical contact labels.
+
+We assign the central color when $\sigma z+\gamma\cdot g\le c$.
+On the other side assign the original contact label of a largest
+$y_i$. Ties may be assigned to either eligible piece. The whole
+interval $3/8\le r\le0.37868$ uses the five cuts below, all with
+$\sigma=1$. Either rule works at a shared face height.
+\[
+\begin{array}{cc|rrrr}
+ h_0&h_1&\gamma_1&\gamma_2&\gamma_3&c\\ \hline
+ 0&0.04&0&0&0&-0.17\\
+ 0.04&0.08&0.7513&0.7676&0.5501&0.37239\\
+ 0.08&0.10&0.7617&0.7461&0.5326&0.36258\\
+ 0.10&0.12&0.8088&0.7367&0.5614&0.36308\\
+ 0.12&0.14&0.9646&0.7136&0.5404&0.35301
+\end{array}
+\]
+For each color, intersect $\sum g_j\le2$, $g\ge0$ and the normal
+coordinate interval with its score halfspace and rational tangent
+minorants for the five quadratic inequalities. The gap bound follows
+from $y_4-y_1\le 2\sqrt u$. All vertices for one color are pooled
+across the two signs of $z$. For central points, the largest
+squared horizontal separation is obtained by reversing the four
+ordered coordinates of the second point. For two points bearing
+the same contact label, match their largest coordinates and reverse
+the other three. These two comparisons follow from rearrangement.
+The squared distance is convex in each point separately, so the
+vertex comparisons suffice for all points of each piece.
+
+\subsection{Assembly of the radius intervals}
+\label{sec:faceassembly}
+\begin{proof}[Proof of Theorem~\ref{th:facetcover}]
+The following table specifies the thresholds in decreasing order.
+The ten edge patterns are tested separately on each row.
+\[
+\begin{array}{ccc|rrrrrr}
+ l&u&d&d_1&d_2&d_3&d_4&d_5&d_6\\ \hline
+0.374 & 0.375 & 1 & 0.133 & 0.067 & 0.047 & 0.036 & 0.026 & 0.021\\
+0.375 & 0.37868 & 1 & 0.103 & 0.051 & 0.036 & 0.027 & 0.018 & 0.015\\
+0.378 & 0.379 & 0.99 & 0.066 & 0.034 & 0.024 & 0.018 & 0.014 & 0.012\\
+0.379 & 0.38021 & 0.99 & 0.038 & 0.02 & 0.014 & 0.0105 & 0.008 & 0.0065\\
+\end{array}
+\]
+The next table counts the vertices in the two comparisons. Cone
+vertices are summed over the ten patterns. Chamber vertices are
+summed over the central and peripheral colors and the indicated
+height intervals.
+\[
+\begin{array}{cc|rr|r|rr}
+ l&d&\multicolumn{2}{c|}{\text{cones}}&
+ \text{heights}&\multicolumn{2}{c}{\text{chambers}}\\
+ &&\text{vertices}&\text{cuts}&&\text{vertices}&\text{cuts}\\ \hline
+0.374 & 1 & 6636 & 998 & 16 & 5722 & 1647\\
+0.375 & 1 & 6596 & 1008 & 5 & 1528 & 464\\
+0.378 & 0.99 & 6615 & 1004 & 9 & 2918 & 813\\
+0.379 & 0.99 & 6678 & 1004 & 5 & 1544 & 497\\
+\end{array}
+\]
+The listed closed intervals join the all-zero comparisons above.
+The supplementary verifier checks the interval endpoints, the full
+height range and every vertex pair with integer arithmetic.
+For a four-contact representation $h=0$. With $v=3/8-r$,
+the proof of Proposition~\ref{prop:tetra} gives
+$S\le v/((1/4-6v)(1/4+2v))$. Hence
+$\delta_{(j)}\le S/j$. These bounds satisfy the six thresholds
+in the applicable rows up to $3/8$. At $3/8$ the tetrahedron is
+regular. This proves the four-contact assertion and finishes the
+large-radius part of Theorem~\ref{th:main}.
+\end{proof}
+
 
 \section{A one-variable polynomial at large radius}\label{sec:polynomial}
 Write $g=1-2r$, $U=g/2$, $\delta_{ij}=1-|a_i-a_j|^2$ for $i\ne j$,
@@ -344,7 +586,7 @@ At most eight entries $w_{ij}$ can be positive at a vertex, since
 otherwise its positive columns admit a dependence preserving all
 eight equations. The other entries give unit edges.
 \end{proof}
-\subsection{A convex set of admissible metrics}
+\subsection{A convex set of admissible metrics}\label{sec:admissible}
 Put $X_i=\sum_{j\in J}\delta_{ij}$ and
 $Z=\sum_{j<k,\ j,k\in J}\delta_{jk}$. Write
 $\nu=(\lambda_1-\lambda_2)/2$ and $H=2g-p(2-s)$.
@@ -552,10 +794,10 @@ $\mathcal D$ can be capped by $1-2r_-$ for the constant $\bar u_j$.
 When $X_1=\sum_{j\in J}\delta_{1j}$ is positive, one can subdivide
 the ordered triple $(\delta_{1j}/X_1)_{j\in J}$. It lies on the
 two-dimensional simplex of probability vectors, with the coordinate
-cap from Section~3.2. Each additional interval cut gives a polygon
+cap from Section~\ref{sec:admissible}. Each additional interval cut gives a polygon
 whose vertices are obtained by intersecting pairs of lines.
 Allocate the first cross sum at these vertices and the other sums
-as in Section~3.2. If $X_1=0$, every such allocation gives the
+as in Section~\ref{sec:admissible}. If $X_1=0$, every such allocation gives the
 same zero deficits. Centers are selected once on each geometric
 subcase, before testing any possible missed point.
 
@@ -1718,7 +1960,7 @@ $h_X(w)\le1/2+f(w)$ on the unit sphere. The signs carry information
 even in directions where the two supports are unequal.
 
 \begin{proposition}\label{prop:left}
-For $R<R_L$ one has $d_5(X)<1$. For $R\le0.5485$ one has
+For $R<R_L$ one has $d_5(X)<1$. For $R<R_{99}$ one has
 $d_5(X)<0.99$.
 \end{proposition}
 \begin{proof}
@@ -1747,13 +1989,14 @@ diameter bounded by $b_i<1$, the same signs apply after dilating
 about zero. Hence every $R<R_i/\sqrt{b_i}$ is covered, using
 the original template for $R\le R_i$ and first scaling by $R_i/R$
 for $R>R_i$. The minimum of $R_i^2/b_i$ over the thirteen cases is
-$30838030240000/99998775830997$, strictly greater than $\LeftEnd^2$.
+$R_L^2$. In the limiting orbit the grid spacing for the vertex coordinates is $10^{-12}$.
 
 For the second assertion one may forget the signs of three exceptional
 pairs, adding harmless omissions if fewer are exceptional. The
 resulting six unordered templates at radius $0.5485$ give squared
 diameter at most $98007151818627/10^{14}<0.99^2$. The full vertex
-pairs across affine blocks enter both checks.
+pairs across affine blocks enter both checks. The same dilation
+argument, now with target $0.99$, gives $R<R_{99}$.
 \end{proof}
 
 \section{Limits of contact lines and of fixed orientations}\label{sec:limits}
@@ -1977,6 +2220,24 @@ followed by a directory name makes the coefficients and source available
 for inspection.
 
 \smallskip
+\noindent\emph{Facet and chamber certificates.}
+A bounded coefficient simplex times an interval supplies the initial
+vertices. A halfspace cut retains the vertices on its inner side and
+intersects its plane with every edge having endpoints on opposite
+sides. The common tight rows identify these edges. The verifier also
+checks the resulting nonempty lists by a separate edge argument.
+At each vertex it takes independent tuples of $n-1$ active normals
+in dimension $n$. Each resulting feasible edge direction must meet a
+second listed vertex on the same line. Feasibility, full rank and
+connectedness of the vertex graph establish completeness. Rows containing
+fewer than $n$ listed vertices may be dropped for this edge test.
+The resulting polytope contains the original one. Every listed
+vertex is checked against every original row. Squared
+distance comparisons use homogeneous integer coordinates.
+The script verifies the finite inequalities. The covering and
+rearrangement arguments are given in Section~\ref{sec:faces}.
+
+\smallskip
 \noindent\emph{Metric certificates.}
 The scalar bounds of Section~\ref{sec:matrix} are rounded outwards.
 For the two-group polytopes in projection space, homogenize the
@@ -2008,8 +2269,9 @@ traces an edge to the next vertex at the first blocking row.
 The graph of a polytope is connected, so this exact walk enumerates
 every vertex. An empty cell has a positive row combination with zero
 normal and negative offset. All vertices of all blocks belonging
-to one color are pooled before checking distances. Rounding each
-coordinate down on the $10^{-7}$ grid and adding one grid unit to
+to one color are pooled before checking distances. The grid spacing is
+$10^{-7}$, refined to $10^{-12}$ in Proposition~\ref{prop:left}. Rounding each
+coordinate down on the chosen grid and adding one grid unit to
 each absolute difference gives an upper bound for every vertex
 pair. Convexity extends the bound to every pair of actual points.
 For the many comparisons $v^TG^{-1}v<q$, the verifier also uses
@@ -2026,41 +2288,35 @@ adjugate comparison. The regular chamber uses the corresponding linear map from 
 gap coordinates and bounds its rounding error in the physical norm.
 
 \smallskip
-\begin{samepage}
-The remaining gap in the radius criterion of
-Theorem~\ref{th:main} is $R_L\le R<\sqrt{\RightStart}$.
-In the remaining band $3/8\le r<\RightStart$, a counterexample
-would have every five-contact simplex containing $B(0,0.0100)$ in
-its interior and at least one weight outside $[0.192,0.208]$.
-Indeed the largest ball about zero in a simplex touches a face at
-a convex combination of four contacts. Apply Proposition~\ref{prop:tetra}
-and Theorem~\ref{th:balanced}. For $r>3/8$, every weight must also
-violate the inequality of Proposition~\ref{prop:tilted}, and every edge
-must have squared length greater than $0.054$ and lie outside the intervals of Corollary~\ref{cor:tube} at the
-corresponding radius gap. Five-contact sets can also occur
-below $3/8$. The unrestricted four-dimensional Borsuk number remains open.\par
-\end{samepage}
+The remaining interval in the circumradius criterion of
+Theorem~\ref{th:main} is $R_L\le R<\sqrt{\PartStart}$.
+Five contacts can also occur below $3/8$. Determining whether every
+diameter-one set in this interval admits five parts of smaller
+diameter remains open.
 
 \section*{Author contributions and use of AI}
 Qian Peng and Peiwei Wu conceived the research program, posed the
 four-dimensional Borsuk five-partition problem, directed the proof
-strategy, and take full responsibility for the mathematical content
-of the paper. AI assistants (Codex and Antigravity) contributed
-substantially to proof exploration, verification scripting, and
-manuscript drafting.
+strategy, and take responsibility for the content of the paper.
+AI assistants (Codex and Antigravity) contributed to proof exploration,
+verification scripting, and manuscript drafting.
 
 \begin{thebibliography}{9}
 \bibitem{ABPR} A. Arman, A. Bondarenko, A. Prymak, and D. Radchenko,
 Borsuk number in four dimensions is at most seven, preprint, 2026,
 \href{https://arxiv.org/abs/2610.39078v1}{arXiv:2610.39078v1}.
 \bibitem{Borsuk} K. Borsuk, Three theorems on the $n$-dimensional
-Euclidean sphere (in German), \emph{Fund. Math.} \textbf{20} (1933), 177--190.
+Euclidean sphere (in German), \emph{Fund. Math.} \textbf{20} (1933), 177--190,
+\href{https://doi.org/10.4064/fm-20-1-177-190}{doi:10.4064/fm-20-1-177-190}.
 \bibitem{Chalmers} L. R. Chalmers, The four-dimensional Borsuk number
 is five or six, preprint, 2026,
 \href{https://arxiv.org/abs/2611.17375v1}{arXiv:2611.17375v1}.
 \bibitem{MRR} M. G. Mercado-Flores, M. Raggi, and E. Rold\'an-Pensado,
 A four-dimensional body of constant width, preprint,
 \href{https://arxiv.org/abs/2510.16672v3}{arXiv:2510.16672v3}.
+\bibitem{ProofAtlas} ProofAtlas, \emph{Borsuk problem in four dimensions},
+\href{https://www.proofatlas.ai/collaboration/borsuk-problem-r4/}{research collaboration record},
+directed-interval high-radius theorem.
 \bibitem{Tolmachev} A. Tolmachev, Novel upper bounds for Borsuk numbers
 from contact points and spherical partitions, preprint, 2026,
 \href{https://arxiv.org/abs/2611.16775}{arXiv:2611.16775}.

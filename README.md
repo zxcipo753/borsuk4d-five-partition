@@ -1,26 +1,33 @@
 # Five-partitions of sets in four dimensions with prescribed circumradius
 
-**Version 2.0.0** (December 6, 2026)
+**Authors:** Qian Peng (corresponding author, `qianpeng@student.unimelb.edu.au`, ORCID [0009-0009-2486-2485](https://orcid.org/0009-0009-2486-2485)) and Peiwei Wu (ORCID [0009-0008-3096-1669](https://orcid.org/0009-0008-3096-1669))
 
-**Authors:** Qian Peng (`qianpeng@student.unimelb.edu.au`, ORCID [0009-0009-2486-2485](https://orcid.org/0009-0009-2486-2485)) and Peiwei Wu (ORCID [0009-0008-3096-1669](https://orcid.org/0009-0008-3096-1669)).
+**Current release:** `v3.0.0` (31 pages, dated 6 December 2026)  
+**PDF:** `paper/main.pdf` (SHA-256 `12d217b0ebb8022d62003ead66c83a0d7b843b8c2ad67fb811541db89e2bf0bc`)
 
-## Summary of Main Results
+## Main results
 
-For every bounded diameter-one set $X \subset \mathbb{R}^4$ with minimum enclosing radius $R$ ($r = R^2$), exact rational certificates establish $d_5(X) < 1$ in the following regimes:
+Let $X \subset \mathbb{R}^4$ be a bounded set of diameter $1$ with minimum enclosing radius $R$, and write $r = R^2$. Using exact integer and rational polyhedral certificates (Theorem 1.1, Theorem 2.1, Proposition 4.7), we establish:
 
-- **Unconditional circumradius bounds (Theorem 1.1):** $R < R_L = \sqrt{30838030240000/99998775830997} \approx 0.5553233991$ or $r \ge 759/2000 = 0.3795$ ($R \ge 0.6160357133\ldots$), using five open balls of radius $1/2$ on the right band (with $d_5(X) < 0.99$ for $R \le 0.5485$ or $r \ge 0.383$). The closed band $[0.3795, 0.38]$ is certified by 6,202 terminal boxes and 363 rational free-center matrices.
-- **One-support criteria at and below $r = 3/8$ (Proposition 4.10, Corollary 4.11):** Weighted pair contraction covers $s \le 0.054$ throughout $r \ge 3/8$ and $s \le 0.05$ down to $r \ge 0.3749$; at $r = 3/8$, any metric with two lightest contact weights summing to $\le 0.2536$ admits $d_5(X) < 1$.
-- **Prescribed five-contact families through $r = 3/8$ (Theorem 3.8, Corollary 3.9, directional partition):** Full coverage and open weight neighborhoods for $(9,9,10,11,11)/50$ (five open balls of diameter $0.9975$) and $(120,140,246,247,247)/1000$ (one directional support giving $d_5(X) < 0.999751$).
-- **Sharp stability & exact boundary:** Uniform tolerance $(3-s)/(8-3s) - r \le 3.5 \times 10^{-5}$ ($350{,}000\times$ wider than v1.0.0), tilted fifth-contact factor $1.07$ ($1.10$ for $h \le 0.045$), sharp balanced cubic root $r_b \approx 0.366834327$, and exact Reuleaux simplex Voronoi diameter $(\sqrt{10}-\sqrt{2})/2$.
+| Diameter bound on all 5 parts | Small circumradius (strict upper bound) | Large squared circumradius (included lower bound) |
+| --- | --- | --- |
+| `< 1` | $R < \sqrt{308380302400000000000000 / 999987371290886611946347} \approx 0.5553235065$ | **$R^2 \ge 187/500 = 0.374$** |
+| `< 0.99` | $R < \sqrt{364031222500 / 1209964837267} \approx 0.5485079699$ | **$R^2 \ge 189/500 = 0.378$** |
 
-The general four-dimensional Borsuk number $b_4 \in \{5, 6\}$ remains open on $[R_L, \sqrt{0.3795})$.
+- **Complete closure of the forced five-contact interval & push below `3/8`:** The unit-diameter right threshold drops by `0.0055` from `v2.0.0` (`759/2000 = 0.3795`) and by `19/4000 = 0.00475` below the directed floating-point interval bound `303/800 = 0.37875` reported by ProofAtlas, covering the entire forced five-contact range $r > 3/8$, the exact endpoint $r = 3/8$ with all admissible weights and edge lengths, and both four- and five-contact configurations down to $r = 187/500 = 0.374$.
+- **Direct contact-lens partition:** The proof tests the five reflected facet cones of a contact simplex first (proving a sharp single-cone limit $5/2 - 3\sqrt{2}/2 \approx 0.37867966$). Whenever a facet fails every edge-deficit test, its four sites define a tetrahedral polar frame in which an affine cut in face height and three ordered horizontal coordinate gaps carves out a central fifth piece, and the largest horizontal coordinate assigns the remaining four pieces. Across four closed bands plus two pure-cone comparisons, the certificate covers 40 graph cases, 35 height intervals, 26,877 cone vertices, and 11,712 chamber vertices (separate from the inherited five-open-ball certificate for $r \ge 0.3795$).
+- **Open scope:** The unrestricted four-dimensional Borsuk number remains open; the unresolved circumradius interval is $0.5553235065\ldots \le R < \sqrt{187/500} \approx 0.6115553941$.
 
-## Repository Contents
+## Standalone verification
 
-- `paper/main.tex` — AMS-LaTeX source (28 pages).
-- `paper/main.pdf` — Compiled preprint (`SHA-256: b08c26b11ea5f477c66dc31a56890c495944674cb0e9a8abb24c240824993c00`).
-- `verify.py` — Self-contained Python 3 standard-library exact verifier bundling all certificates and the LRAT proof (`python3 -B verify.py`, 154 jobs, max 2 child workers, peak RSS ~60 MiB; `--extract DIR` unpacks readable data).
+`verify.py` is a single-file Python 3 standard-library verifier (optional `--extract DIR` unpacks all embedded sources and rational certificates). Run:
+
+```bash
+python3 -B verify.py
+```
+
+All **160/160** verification jobs pass with at most 2 concurrent children and peak child RSS ~57.3 MiB (~60.1 MB).
 
 ## Author contributions and use of AI
 
-Qian Peng and Peiwei Wu conceived the research program, posed the four-dimensional Borsuk five-partition problem, directed the proof strategy, and take full responsibility for the mathematical content of the paper. AI assistants (Codex and Antigravity) contributed substantially to proof exploration, verification scripting, and manuscript drafting.
+Qian Peng and Peiwei Wu conceived the research program, posed the four-dimensional Borsuk five-partition problem, directed the proof strategy, and take responsibility for the content of the paper. AI assistants (Codex and Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
