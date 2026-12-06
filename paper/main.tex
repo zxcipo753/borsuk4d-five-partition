@@ -2,7 +2,7 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={Five-partitions of sets in four dimensions with prescribed circumradius},
- pdfauthor={Qian Peng and Peiwei Wu}}
+ pdfauthor={Qian Peng and Peiwei Wu},pdfsubject={Five-partitions with prescribed circumradius, version 2.0.0}}
 \setlength{\textwidth}{6in}
 \setlength{\oddsidemargin}{0.25in}
 \setlength{\evensidemargin}{0.25in}
@@ -17,8 +17,8 @@
 \newcommand{\dd}{\mathop{\rm diam}}
 \newcommand{\conv}{\mathop{\rm conv}}
 \newcommand{\one}{\mathbf 1}
-\newcommand{\RightStart}{0.381}
-\newcommand{\LeftEnd}{0.55511743}
+\newcommand{\RightStart}{0.3795}
+\newcommand{\LeftEnd}{0.55532339}
 \newcommand{\StrongStart}{0.383}
 \title[Five-partitions in four dimensions]{Five-partitions of sets in four dimensions\\
 with prescribed circumradius}
@@ -31,21 +31,23 @@ Peiwei Wu, ORCID \href{https://orcid.org/0009-0008-3096-1669}{\mbox{0009-0008-30
 \subjclass[2020]{Primary 52C17; Secondary 52A20, 52B55}
 \keywords{Borsuk's problem, circumradius, contact simplex, constant width,
 diameter partition}
-\date{December 6, 2026}
+\date{Version 2.0.0, December 6, 2026}
 \begin{document}
 \begin{abstract}
 Let $X$ be a set of diameter one in Euclidean four-space, and let $R$
 be its circumradius. We construct partitions into five sets of smaller
 diameter when $R\le\LeftEnd$ or $R^2\ge\RightStart$. In the latter
 range five open balls of radius $1/2$ suffice. For $R^2\ge0.386014$ a one-variable
-polynomial sign test gives a shorter proof. For five contacts with an edge of squared length $s$, the sharp
-upper bound on $R^2$ is $(3-s)/(8-3s)$. Five parts suffice within
-$10^{-10}$ of this bound. The equality family has nine unit edges
-and a tetrahedral limit. Simplices attaining the smallest possible
-contact weight have a five-partition of diameter below $0.95$.
-With five equal contact weights,
-a five-ball cover works for $R^2>0.3668343271$, with the sharp
-common-contraction threshold given by a cubic. At Jung's bound the five Voronoi cells of the
+polynomial sign test gives a shorter proof. For contacts of weights
+$(9,9,10,11,11)/50$ we cover every admissible lens from the
+tetrahedral radius onwards. Some of these lenses contain a point
+farther than $1/2$ from every contact line. For a second asymmetric
+weight vector, one directional support gives parts of diameter below
+$0.999751$ throughout its admissible range above $3/8$. For an edge of squared
+length $s$, five parts suffice within $3.5\cdot10^{-5}$ of the sharp
+upper bound $(3-s)/(8-3s)$ on $R^2$. A weighted contraction of the
+edge treats $s\le0.054$ throughout $R^2\ge3/8$. At $R^2=3/8$
+it also treats every contact pair of total weight at most $0.2536$. At Jung's bound the five Voronoi cells of the
 regular Reuleaux simplex have exact diameter
 $(\sqrt{10}-\sqrt{2})/2$. The proofs combine contact identities and
 directional widths with finite rational certificates.
@@ -66,7 +68,7 @@ Here the circumradius distinguishes two ranges in which five suffice.
 
 \begin{theorem}\label{th:main}
 Let $X\subset\RR^4$ have diameter one and minimum enclosing radius $R$.
-Put $R_L=\sqrt{6162498162000/19998023013011}=0.5551174371\ldots$.
+Put $R_L=\sqrt{30838030240000/99998775830997}=0.5553233990\ldots$.
 Then $d_5(X)<1$ if $R<R_L$ or $R^2\ge\RightStart$.
 Moreover $d_5(X)<0.99$ if $R\le0.5485$ or $R^2\ge\StrongStart$.
 \end{theorem}
@@ -454,13 +456,116 @@ For any actual $x$ one has $v^TG^{-1}v=|x|^2=q$. The Schur
 complement would be zero.
 \end{proof}
 
+\subsection{Using the three heavy degree bounds simultaneously}
+Extreme points of an outer metric polytope may place large deficits
+from both light sites on the same heavy site. The true metric must
+still satisfy each heavy degree equation. It is enough to use these
+equations on quadratic forms; the outer polytope itself can be retained.
+
+\begin{lemma}\label{lem:rowpenalty}
+For a parameter box let $l_1,l_2$ be the lower light weights,
+$h_0$ a lower bound on every heavy weight, and $e_{\max}$ the
+upper bound on their deficits $g-\lambda_j$. For $j\in J$ put
+\[
+ t_j=l_1\delta_{1j}+l_2\delta_{2j}
+      +h_0\sum_{k\in J\setminus\{j\}}\delta_{jk}-e_{\max},
+ \qquad t_1=t_2=0 .
+\]
+For any fixed $\eta\ge0$, Lemma~\ref{lem:pencil} remains sufficient
+if its Gram matrices are formed using the formal squared distances
+$|a_i-a_k|^2+\eta(t_i+t_k)$ for $i\ne k$ and zero on the diagonal.
+\end{lemma}
+\begin{proof}
+The row equations give $t_j\le0$ at a true metric.
+For coefficients $z_i$ of sum zero, the change in the squared
+norm form is
+\[
+ -\eta\sum_{i<k}(t_i+t_k)z_i z_k
+             =\eta\sum_i t_i z_i^2\le0.
+\]
+The modified form is affine in the edge variables. Hence positive
+definiteness at all outer vertices gives positive definiteness
+for the modified block matrix at the true metric. Restoring its
+original upper-left block preserves positive definiteness.
+\end{proof}
+
+The light centers can also be chosen independently in their
+common plane. After ordering the pair by weight, write these centers
+as $A_1a_1+C_1a_2$ and $C_2a_1+A_2a_2$. Use both missed-ball
+inequalities; the larger anchor projection alone need not select the
+closer center. For a center $u a_1+v a_2$ the upper squared norm
+is the outward maximum of $(u+v)^2r-uvs$. Thus only one additional
+row enters the projection polytope. The three heavy centers and
+their bounds are as before.
+
+The following alternative retains the dependence of the mean on the
+metric. Write $D_{ij}=|a_i-a_j|^2$, label the lighter of the two
+light contacts first, and order the three heavy contacts by decreasing
+$\delta_{1j}$. This labeling depends only on the simplex.
+
+\begin{lemma}\label{lem:power}
+Let $\mathcal D$ be a finite list whose convex hull contains the
+squared edge data of all simplices under consideration, with
+$r_-\le r\le r_+$. Suppose $l_i>0$ are lower bounds on their
+weights. Let $u_i(D)$ be affine upper bounds on the weights at a
+true metric, and let $\bar u_i\ge u_i(D)$ throughout the hull,
+or any other valid constant upper bounds. Choose five coefficient
+vectors $M_j$ with coordinate sum one and put
+\[
+ m_j=\min_{D\in\mathcal D}\sum_{i<k}M_{ji}M_{jk}D_{ik}.
+\]
+In $\mathbb R^5$ let $Z$ be the bounded polytope given by
+\[
+ z_i\ge0,\quad l\cdot z\le1-r_-,\quad
+ \bar u\cdot z\ge1-2r_+,\quad M_j\cdot z\le3/4-m_j .
+\]
+Write $v_i=(z_i-z_5)/2$ for $1\le i\le4$. If, for each
+$D\in\mathcal D$ and each vertex $z$ of $Z$,
+\[
+ \begin{pmatrix}
+ G(D)&v\\ v^T&1-r_+-u(D)\cdot z
+ \end{pmatrix}\succ0 ,
+\]
+then the five open half-radius balls centered at
+$\sum_i M_{ji}a_i$ cover the contact lens.
+\end{lemma}
+\begin{proof}
+For a missed point $x$, put $z_i=1-|x-a_i|^2$. These numbers are
+nonnegative, $v_i=(a_i-a_5)\cdot x$, and
+$|x|^2=1-r-\lambda\cdot z$. The affine normalization of the
+coefficients gives the exact cancellation
+\[
+ \left|x-\sum_iM_{ji}a_i\right|^2
+       =1-M_j\cdot z-\sum_{i<k}M_{ji}M_{jk}D_{ik}.
+\]
+Thus $z\in Z$. The displayed block matrix is affine in each variable
+with the other held fixed. The hypothesis extends to the entire
+product of the two polytopes. Replacing its lower right entry by
+the larger value $|x|^2$ preserves positive definiteness, whereas
+$v^TG(D)^{-1}v=|x|^2$.
+\end{proof}
+
+For the light sites use constant upper bounds on the weights.
+For a heavy site $j$, the degree identity gives the affine bound
+$u_j(D)=1-2r_- -\sum_{i\ne j}l_i(1-D_{ij})$. Its maximum on
+$\mathcal D$ can be capped by $1-2r_-$ for the constant $\bar u_j$.
+When $X_1=\sum_{j\in J}\delta_{1j}$ is positive, one can subdivide
+the ordered triple $(\delta_{1j}/X_1)_{j\in J}$. It lies on the
+two-dimensional simplex of probability vectors, with the coordinate
+cap from Section~3.2. Each additional interval cut gives a polygon
+whose vertices are obtained by intersecting pairs of lines.
+Allocate the first cross sum at these vertices and the other sums
+as in Section~3.2. If $X_1=0$, every such allocation gives the
+same zero deficits. Centers are selected once on each geometric
+subcase, before testing any possible missed point.
+
 \begin{proposition}\label{prop:off}
 The open five-ball cover exists for $\RightStart\le r\le2/5$ with
 $d=1$, and for $\StrongStart\le r\le2/5$ with $d=0.99$.
 \end{proposition}
 \begin{proof}
 Above the cutoffs in Proposition~\ref{prop:poly} use that proposition.
-For the remaining closed intervals start from
+The $0.99$ cover also gives the unit-diameter conclusion on its entire range. For the remaining closed intervals start from
 $0\le t\le2/5-(6r_{\min}-2)$, $0\le n\le1/5$, $0\le s\le1$.
 The cap $g$ on the other four weights gives the smaller light weight
 a lower bound of $1-4g$. The heavy weights are at least $g-t$ and
@@ -473,7 +578,7 @@ $p/2+n$. In particular $n\le(2-5p)/6$. From \eqref{eq:h} and
 These inequalities may be iterated to improve a lower bound on
 $p/2-n$. Only outward interval endpoints are used.
 
-On each remaining box apply Lemma~\ref{lem:pencil} or the following
+On each remaining box apply Lemma~\ref{lem:pencil}, Lemma~\ref{lem:power}, or the following
 simpler covariance test. The matrix $2N$ in the coordinates
 $\xi_i$ of Lemma~\ref{lem:cov} has absolute diagonal $g-\lambda_i$
 and absolute off-diagonal $\lambda_j\delta_{ij}$. For positive test
@@ -501,14 +606,137 @@ of the two light weights. Use upper endpoints for $a,b,W$, a lower
 endpoint for $U,m$, and test the leading coefficient and discriminant
 of the resulting quadratic. A missed point has $a,b\ge0$.
 
-The supplementary integer certificate covers each radius interval by
-adjacent closed bands and records a binary tree subdividing four
-scalars $(r,t,n,s)$. Each cut retains both children. For a matrix
-test it enumerates the vertices of \eqref{eq:aggregates}, at most
-$\binom{12}{6}$ bases for the second polytope, and checks positive
-leading minors and $v^T\operatorname{adj}(G)v<q\det G$ exactly.
-The verification details in Section~\ref{sec:checks} apply also to
-empty boxes and to shared parameter endpoints.
+The supplementary integer certificate subdivides adjacent closed
+bands in the four scalars $(r,t,n,s)$. Each cut retains both children.
+For a matrix test it forms the aggregate metric vertices, optionally
+applies Lemma~\ref{lem:rowpenalty}, and enumerates the vertices of
+the projection polytope with twelve or thirteen constraints.
+It tests positive leading minors and
+$v^T\operatorname{adj}(G)v<q\det G$ exactly.
+For the squared ball-distance test the supplement also divides the
+ordered first cross allocation and tests the five free centers in
+Lemma~\ref{lem:power}. In the band $[0.3795,0.38]$, 363 such
+matrices cover 114 boxes after division of the first cross allocation.
+Six matrices cover the three boxes using this test on $[0.38,0.38075]$.
+Section~\ref{sec:checks} gives the vertex calculation.
+\end{proof}
+
+\subsection{An unequal-weight family requiring off-axis centers}
+A test on the extreme metrics alone need not transfer when the
+five centers are chosen separately for each metric. The following
+family permits both an explicit obstruction on the contact lines
+and a certificate for every convex combination of the extreme metrics.
+
+\begin{theorem}\label{th:fibercover}
+Suppose five contact weights, in some order, are
+$(9,9,10,11,11)/50$. For $r\ge3/8$, every admissible contact lens
+is covered by five open balls of radius $1/2$. For
+$3/8\le r\le0.381$ their radii can be taken to be $0.9975/2$.
+For each $3/8\le r\le0.3762$ there is such a lens with a point at
+distance greater than $1/2$ from every full contact line $\mathbb R a_i$.
+\end{theorem}
+\begin{proof}
+For $3/8\le r\le0.381$ use three bands with endpoints
+$0.375,0.3755,0.377,0.381$. On a band $l\le r\le h$ divide
+the metric polytope by closed cuts on individual $\delta_{ij}$.
+On each resulting box use centers $c_j=\sum_i M_{ji}a_i$ with one
+rational matrix $M$. The degree equations are affine in $r$.
+At fixed $r$ a vertex fixes all but five edge variables at lower or
+upper bounds, with the free variables on a nonsingular incidence
+basis. Indeed the columns of the variables strictly between bounds
+are independent, and can be extended to such a basis. On each
+of the 162 bases the solution is affine in $r$; the edge bounds
+clip its feasible radii to a closed interval. Its two endpoints
+therefore suffice to generate a convex hull containing the whole
+box across the band.
+
+At these endpoint metrics maximize each squared center norm
+\[
+ N_j=\max\left\{r\Big(\sum_i M_{ji}\Big)^2
+           -\sum_{i<k}M_{ji}M_{jk}|a_i-a_k|^2\right\}.
+\]
+This gives a valid upper bound throughout the box by affinity.
+With $v_5=0$ put $y_i=v_i-\sum_k\lambda_k v_k$. Every missed point
+belongs to the polytope
+\[
+ 0\le q\le h,\qquad q-2y_i\le1-l,\qquad
+       2\sum_iM_{ji}y_i-q\le N_j-0.9975^2/4 .
+\]
+It is bounded since the $y_i$ have a fixed positive weighted mean
+zero and a uniform lower bound. The test in Lemma~\ref{lem:pencil}
+uses every vertex of this single polytope against every endpoint
+Gram matrix. It succeeds on $76,83,7$ terminal boxes in the three
+bands. The supplementary tables give all cuts and center matrices.
+Above $0.381$ apply Proposition~\ref{prop:off}.
+
+For the second assertion write $b_i=\lambda_i(1-2r-\lambda_i)$.
+Use $w_{12}=b_1$, $w_{34}=w_{35}=b_3/2$,
+$w_{45}=b_4-b_3/2$ and zero on all other edges. The degrees are
+correct and the listed weights are nonnegative throughout this
+interval, so Theorem~\ref{th:matching} realizes the metric.
+Let $G(r)$ be its difference Gram matrix, $u=(0,1,1,0)^T$ and
+$J(r)=2500u^TG(r)^{-1}u$. Define
+\[
+ q=0.36758-0.63(r-3/8),\qquad \tau=\sqrt{q/J(r)},\qquad
+ (a_i\cdot x)_{i=1}^5=\tau(-19,31,31,-19,-19).
+\]
+The displayed projections have weighted mean zero, and their first
+four differences from the last are $50\tau u$. They define a unique
+$x$ of squared norm $q<r$.
+
+Here are two polynomial sign checks for the full interval.
+Put $z=G(0.3762)^{-1}u$. Completing a square gives
+$J(r)\ge H(r)=2500(2u^Tz-z^TG(r)z)>0$, an affine function.
+Direct substitution gives
+\begin{align*}
+ (1-r-q)^2H(r)&>38^2q,\\
+ r(q-1/4)H(r)&>31^2q .
+\end{align*}
+The supplement checks these polynomials of degree at most three
+on the closed interval. Since $1-r-q>0$, the first places $x$
+inside all five contact balls. The second gives
+$q-(a_i\cdot x)^2/r>1/4$ on every contact line.
+\end{proof}
+
+\begin{corollary}\label{cor:fiberbox}
+Let $\mu=(9,9,10,11,11)/50$. If a five-contact representation
+at $r\ge3/8$ has $\max_i|\lambda_i-\mu_i|\le1/50000$ after
+relabeling, then five open balls of radius $1/2$ cover its lens.
+\end{corollary}
+\begin{proof}
+It suffices to consider $3/8\le r\le0.381$. Write
+$\varepsilon=\max_i|\lambda_i-\mu_i|$ and $\theta=70\varepsilon$.
+We transfer the given metric to the fixed weights at the same radius.
+Let $b_i=\lambda_i(g-\lambda_i)$ and $b_i^0=\mu_i(g-\mu_i)$.
+Then $|b_i-b_i^0|\le0.205\varepsilon$ and $b_i<0.0127$.
+At both endpoints for $g$, and hence throughout the interval,
+$b_i^0\ge0.00396$ and $\sum b_i^0-2\max b_i^0\ge0.0155$.
+Consequently
+\[
+ u_i=b_i^0-(1-\theta)b_i\ge0,\qquad 2\max_i u_i\le\sum_i u_i .
+\]
+The degree criterion supplies a symmetric nonnegative edge weighting
+$V$ of degrees $u_i$. Now $W^0=(1-\theta)W+V$ realizes the required
+degrees $b_i^0$. In each row the absolute change is at most
+$\theta b_i+u_i\le(140\cdot0.0127+0.205)\varepsilon$.
+
+Write $D,D^0$ for the two unweighted deficit matrices. With
+$m=0.18-1/50000$, their row sums are below $0.39$, since the
+weighted row sums are $g-\lambda_i$ and $g-\mu_i$. Dividing the
+edge-weight change by $\lambda_i\lambda_j\ge m^2$ and using
+$|\mu_i\mu_j/(\lambda_i\lambda_j)-1|
+\le(2/m+\varepsilon/m^2)\varepsilon$ gives
+$\|D-D^0\|\le66\varepsilon$. On $\one^\perp$ the square roots
+of $I+PDP$ and $I+PD^0P$ have least eigenvalue above $0.78$.
+The integral used in Corollary~\ref{cor:tube} thus gives corresponding
+sites within $45\varepsilon$, including the change of the weighted
+mean. Indeed $\|e_i-\lambda\|\le\sqrt2$ and
+$\sqrt{1.39}\|\lambda-\mu\|/\sqrt2<2\varepsilon$ for
+$\varepsilon>0$.
+
+Scaling the true lens about zero by $(1-R)/(1-R+45\varepsilon)$
+puts it inside the reference lens. Restoring scale multiplies the
+certified diameter $0.9975$ by at most $1+45\varepsilon/0.382$. The resulting diameter is below one.
 \end{proof}
 
 \section{The tetrahedral transition}\label{sec:trans}
@@ -892,9 +1120,9 @@ This contradicts $F_0(r)\ge(575/192)(r-r_b)>55\varepsilon$.
 \begin{theorem}\label{th:edge}
 Suppose $X$ has five contacts forming a simplex with nine edges of
 length one and a tenth of squared length $s$, $0<s\le1$. Then
-$d_5(X)<0.9999$ over this entire family. For $0\le s\le0.15$ the
-bound is $d_5(X)<0.997$, with the regular tetrahedron at $s=0$.
-For $0.22\le s\le1$ one has $d_5(X)<0.99$.
+$d_5(X)<0.9925$ throughout, including the regular tetrahedron at
+$s=0$. On $0.02\le s\le0.22$ the bound is $0.985$, and on
+$0.02\le s\le1$ it is $0.99$.
 \end{theorem}
 \begin{proof}
 Take the three heavy vertices as a unit equilateral triangle. A
@@ -913,7 +1141,7 @@ two orthogonal directions perpendicular to the triangle. The
 circumcenter is $o(s)n$, by equating the twin and triangle radii.
 After centering, the twin midpoint is $m(s)=(z(s)-o(s))n$.
 
-For a closed interval $[l,h]\subset[0,0.15]$, the unit constraints
+For a closed interval $[l,h]\subset[0,0.22]$, the unit constraints
 at the twins give
 \[
  |x-m(s)|^2+w(s)^2+2w(s)|x\cdot e_4|\le1 .
@@ -931,11 +1159,11 @@ and increasing its radius by the larger endpoint distance contains
 the full moving constraint. The supplementary coefficients implement
 this inclusion for the breakpoints
 \[
-             0,\quad 0.02,\quad 0.05,\quad 0.08,\quad 0.11,\quad 0.15 .
+             0,\ 0.02,\ 0.05,\ 0.08,\ 0.11,\ 0.15,\ 0.17,\ 0.19,\ 0.205,\ 0.22 .
 \]
 The sets of proxy balls are invariant under reversal of $e_4$.
 On each interval the two support cases of Proposition~\ref{prop:tetra}
-give five affine colors with diameter below $0.997$.
+give five affine colors of diameter below $0.9925$ on the first interval and $0.985$ on the other eight.
 
 For $s\ge0.15$ use five balls. On an interval $[l,h]$ fix the simplex
 at its midpoint $s_0$. The displacement of a twin is bounded by
@@ -996,48 +1224,191 @@ for every $s$. Equivalently, at fixed $r>3/8$ the sharp lower bound
 on any squared edge is $(8r-3)/(3r-1)$.
 \end{proof}
 
-\begin{corollary}\label{cor:tube}
-If an edge has squared length $s>0$ and $r(s)-r\le10^{-10}$,
-then $d_5(X)<1$. For $s\ge0.22$ the wider condition
-$r(s)-r\le10^{-6}$ gives $d_5(X)<0.999$.
+\begin{proposition}\label{prop:merge}
+Let $s$ be the squared length of any edge of a five-contact simplex.
+A single directional support suffices for $d_5(X)<1$ in each of
+the following ranges:
+\[
+\begin{array}{c|c}
+ \hbox{edge bound} & \hbox{additional condition}\\ \hline
+ s\le0.054 & r\ge3/8\\
+ s\le0.05  & r\ge0.3749\\
+ s\le0.09  & r(s)-r\le0.000035 .
+\end{array}
+\]
+\end{proposition}
+\begin{proof}
+Replace the endpoints of the chosen edge by their weighted mean
+$v_0=(\lambda_1a_1+\lambda_2a_2)/p$, where $p=\lambda_1+\lambda_2$.
+Put $\tau=s\lambda_1\lambda_2/p^2\le s/4$. Both the loss in squared
+radius at $v_0$ and the gain in the enclosing unit-ball constraint
+are exactly $\tau$:
+\[
+ |v_0|^2=r-\tau,\qquad |x-v_0|^2\le1-\tau\quad(x\in X).
+\]
+Keep the other three sites. The four sites positively span a
+three-dimensional linear space. Their squared edge deficit matrix
+is $D=\tau A+E$, where $A$ has ones on the three edges incident to
+site zero and zeros elsewhere. The entries $E_{0j}$ are the weighted
+averages of the two original deficits at $j$, and the other residual
+deficits are unchanged.
+
+Let $w$ denote the four new weights and $g=1-2r$.
+The two row equations at the chosen edge give
+$p(1-s/2)\le g$, while $p\ge1-3g$ and each remaining weight is
+at least $1-p-2g$. Write $m$ for a positive common lower bound
+on $w$ and $H=\sum_{i<j}E_{ij}$. Weighted variance and the
+nonnegative terms in Proposition~\ref{prop:extremal} give
+\[
+ m^2H\le\sum_{i<j}w_iw_jE_{ij}
+ \le\min\{3/8-r+p^2\tau,\ r(s)-r\}.
+\]
+Indeed the first upper bound exceeds the weighted sum by
+$\sum_i(w_i-1/4)^2/2$. For the second, the weighted sum equals the
+original sum of weighted deficits on the nine edges other than $12$.
+
+Use the polar frame of Lemma~\ref{lem:tangent}, with $q_i=Pe_i/\sqrt2$,
+$M=PDP$, $Q=\sqrt{3/8}$ and $S=3\tau+H<1$. The unequal squared
+radii add $-\tau(I+M)^{-1/2}q_0$ to the centroid formula of that
+lemma. The linear displacement from the star and this new term
+together is $-5\tau q_0/4$ at site zero and $-\tau q_0/4$ at
+the other three. Indeed $A\one=\one+2e_0$, $Ae_0=\one-e_0$,
+and $Ae_j=e_0$ for $j\ne0$. The linear residual is bounded by
+$\sqrt{17/128}\,H$. Put $z=\sqrt{1-S}$. The scalar square-root
+remainder and the centroid remainder together contribute at most
+\[
+ Q S^2/[2(1+z)^2]+(\sqrt2 S/8+Q\tau)(1/z-1).
+\]
+Since $\sqrt{1-\tau}\le1-\tau/2$, the net ball enlargement due
+to the linear star term is bounded by
+$\max(5Q/4-1/2,Q/4)\tau$. This cancellation allows a single
+regular tetrahedral frame to serve unequal endpoint weights.
+
+In the three rows of the statement, replace $\tau$ by its upper
+endpoint, $g$ by $1-2r_{\min}$ and $p$ by $g/(1-s/2)$ in the
+upper bounds. For the last row $r_{\min}=3/8-0.000035$.
+Take $m=\min(1-3g,1-p-2g)$. Including the rounding of the three
+coordinates of each regular site from $1/\sqrt8$ to $0.35355339$,
+the ball enlargements are below $0.009850$, $0.009711$ and
+$0.007494$, respectively. The outer radius is below $0.6136$ by
+Proposition~\ref{prop:extremal}. Use this outer ball and four balls
+of radius $1.01$ at the rounded sites. Orient the normal to the
+tetrahedral space as in Proposition~\ref{prop:tetra}. Its two support
+cases give continuous squared color diameters at most
+$98017812872877/10^{14}$ and $99968423117622/10^{14}$.
+\end{proof}
+
+\begin{corollary}\label{cor:weightstrip}
+Put $d=r-3/8$, and let $p$ be the sum of the weights at any chosen
+pair of contacts. Put $t=p-(6r-2)$. A single directional support
+gives $d_5(X)<1$ whenever
+\[
+ 0.3745\le r\le0.3765,\qquad t+2\max(d,0)\le0.0036.
+\]
+In particular, at $r=3/8$ the entire range $p\le0.2536$ is covered,
+independently of the division of $p$ between the two contacts.
 \end{corollary}
 \begin{proof}
-Consider the reference simplex with the same $s$ and nine unit
-edges. Its weights $\lambda^0$ are $p_0/2,p_0/2$ and three copies
-of $(1-p_0)/3$. Each is at least $1/8$. The preceding identity
-implies $\|\lambda-\lambda^0\|\le\sqrt{2b/s}$, by expanding the
-squared norm in $p-p_0,n$ and the three heavy deviations.
-If all actual weights are at least $m>0$, the sum of the nine
-other deficits is at most $b/m^2$.
-
-Let $D,D_s$ denote the actual and reference deficit matrices, and
-$P$ the projection onto $\one^\perp$. On that space put
-$S=(I+PDP)^{1/2}$ and define $S_s$ from $D_s$.
-Up to orthogonal maps the sites are
-$S(e_i-\lambda)/\sqrt2$ and $S_s(e_i-\lambda^0)/\sqrt2$, from
-their squared norm forms and weighted means. The eigenvalues of
-$S_s$ lie between $\sqrt{s}$ and $\sqrt2$. Integrating
-$e^{-tS}(S^2-S_s^2)e^{-tS_s}$ from zero to infinity gives
-$S-S_s$, so $\|S-S_s\|\le b/(m^2\sqrt{s})$. Thus corresponding
-sites differ by at most
+For the three remaining contacts write $e_j=g-\lambda_j$.
+Their sum is $t\ge0$. Adding their row identities gives
 \[
-                       e=b/(m^2\sqrt{s})+\sqrt{2b/s}.
+ t=\sum_{j=3}^5 (\lambda_1\delta_{1j}+\lambda_2\delta_{2j})
+   +\sum_{3\le j<k\le5}(\lambda_j+\lambda_k)\delta_{jk}.
 \]
-Write $R_s=\sqrt{r(s)}$. Scaling $X$ about zero by
-$\sigma=(1-R_s)/(1-R_s+e)$ puts every point at distance at most one from each
-reference contact, since $\sigma(1+e)+(1-\sigma)R_s=1$.
-The union with the reference simplex has diameter one and enclosing
-radius $R_s$. Hence a reference bound $d$ gives $d_5(X)<d/\sigma$.
+In the notation of Proposition~\ref{prop:merge} this bounds
+$H$ by $t/\min(p,2(g-t))$. Next add the two rows at the pair
+with coefficients $\lambda_1,\lambda_2$. This gives
+\[
+ p(g-p)+2p^2\tau
+    =\sum_{j=3}^5\lambda_j
+       (\lambda_1\delta_{1j}+\lambda_2\delta_{2j})\le gt .
+\]
+Hence $2\tau\le(p-g)/p+gt/p^2$. Both estimates hold irrespective of
+the squared length of the chosen edge.
 
-When $s\le0.001$ and $b\le10^{-10}$, merge the lighter endpoint
-onto the other. This gives $\beta\le(1-2r)\sqrt{s}<0.0095$
-and $r\ge3/8-10^{-10}>0.3748$, so Proposition~\ref{prop:tetra}
-applies. For $0.001\le s\le0.15$ the weight estimate permits
-$m=0.12$ and gives $e<0.00045$. For $s\ge0.15$ it gives
-$e<0.0000366$. Use the bounds $0.997$ and $0.9999$, respectively,
-of Theorem~\ref{th:edge} and $1-R_s>0.367$.
-Finally $s\ge0.22$, $b\le10^{-6}$ permit $m=0.12$ and give
-$e<0.0032$, so $0.99/\sigma<0.999$.
+For completeness, split the $d$ interval at successive multiples
+of $1/200000$. On a resulting interval $[a,b]$ use
+$T=0.0036-2\max(a,0)$, $p_-=1/4+6a$, and $g_+=1/4-2a$. Since
+$p-g=8d+t$, the preceding bounds give
+\[
+ H\le\frac{T}{\min(p_-,2(1/4-2b-T))},\qquad
+ \tau\le\frac{\max(0,8b+T)}{2p_-}+\frac{g_+T}{2p_-^2}.
+\]
+The site enlargement from Proposition~\ref{prop:merge}, including
+rounding, is below $0.009933$ on all 400 intervals, and
+$r\le0.3765<0.6136^2$. The same two affine partitions apply.
+
+For example, take $r=3/8$ and weights $(42,465,497,498,498)/2000$.
+Their five degrees are positive, and twice the largest is less than
+the sum. Theorem~\ref{th:matching} therefore realizes these weights,
+since $p>g$. The two light weights sum to $0.2535$. For their edge
+the light row at the heavier endpoint gives $s\ge(p-g)/\lambda_1=1/6$.
+Thus the criterion applies to sets whose chosen contact edge is outside
+the short-edge interval in Proposition~\ref{prop:merge}.
+\end{proof}
+
+\begin{corollary}\label{cor:tube}
+Let $b=r(s)-r$ for a contact edge of squared length $s>0$.
+Throughout the edge range, $b\le3.5\cdot10^{-5}$ implies $d_5(X)<1$.
+The following stronger bounds hold on the indicated intervals.
+\[
+\begin{array}{c|c|c}
+ s & b\text{ at most}&d_5(X)\text{ below}\\ \hline
+ {[0.22,1]}&3\cdot10^{-5}&0.999\\
+ {[0.40,1]}&8\cdot10^{-5}&0.99\\
+ {[0.51,1]}&1.5\cdot10^{-4}&0.98
+\end{array}
+\]
+\end{corollary}
+\begin{proof}
+Match the simplex to the one with the same $s$ and nine unit edges.
+Write $\lambda^0$ for its weights and $D_s$ for its deficit matrix.
+The five reference weights are at least $1/8$. The sum of squares
+in Proposition~\ref{prop:extremal} gives
+$\|\lambda-\lambda^0\|\le\sqrt{2b/s}$. To estimate the displacement
+linearly in $b$, we use all five equal-radius equations as well.
+
+Put $E=D-D_s$. It has nonnegative entries, diagonal zero and
+$E_{12}=0$. With $P$ the projection onto $\one^\perp$, write
+$S_s=(I+PD_sP)^{1/2}$ on that space and define $S$ from $D$.
+Equation~\eqref{eq:row} gives
+\[
+ S_s^2(\lambda-\lambda^0)=-PE\lambda .
+\]
+For any lower bound $m>0$ on the weights,
+$\|PE\lambda\|\le\sum_i(E\lambda)_i\le2b/m$.
+Also $\|E\|\le\sum_{i<j}E_{ij}\le b/m^2=:L$.
+Since $S_s^2\succeq sI$, one may start with
+$m=1/8-\sqrt{2b/s}$ when positive and increase it to
+$\max(m,1/8-2b/(sm))$.
+
+In polar frames the corresponding sites are
+$S(e_i-\lambda)/\sqrt2$ and $S_s(e_i-\lambda^0)/\sqrt2$.
+Their difference has a shape term and a displacement of the
+weighted mean. For $L<s$, the integral of
+$e^{-tS}(S^2-S_s^2)e^{-tS_s}$ over $t\ge0$ equals $S-S_s$.
+The two square roots are bounded below by $\sqrt{s-L}$ and
+$\sqrt{s}$, respectively. Using $\|e_i-\lambda\|\le\sqrt2$ and
+$S_s(\lambda-\lambda^0)=-S_s^{-1}PE\lambda$ bounds the site error by
+\[
+        e=\frac{L}{\sqrt{s-L}+\sqrt{s}}
+                     +\frac{\sqrt2\,b}{m\sqrt{s}} .
+\]
+Set $R_s=\sqrt{r(s)}$ and $\sigma=(1-R_s)/(1-R_s+e)$.
+Then $\sigma X\subset B(0,R_s)$ and every point of $\sigma X$ lies
+in all five unit reference balls, since
+$\sigma(1+e)+(1-\sigma)R_s=1$. Adjoining the reference contacts
+gives diameter one and circumradius $R_s$. A reference bound $d$
+therefore yields $d_5(X)<d(1+e/(1-R_s))$.
+
+For $s\le0.09$ apply Proposition~\ref{prop:merge}. For
+$0.09\le s\le0.22$ use the reference bound $0.985$; for $s\ge0.22$
+use $0.99$. Both allow $b\le3.5\cdot10^{-5}$. For the three
+stronger targets use the corresponding reference bounds
+$0.99,0.97,0.95$ from Theorem~\ref{th:edge}. Insert the
+lower edge endpoint and the upper bound for $b$ in the estimates
+above, update $m$ three times, and use $1-R_s>0.367$.
+The rational inequalities are included in the supplement.
 \end{proof}
 
 \subsection{The smallest possible contact weight}
@@ -1114,6 +1485,188 @@ to the weighted barycenter. Its distance to the negative axial
 site is $R\sqrt{2(1-h'/\beta)}\le R\sqrt{2(1-1/1.0007)}<0.025$.
 The second column now applies.
 \end{proof}
+
+\begin{proposition}\label{prop:tilted}
+Let $r>3/8$ and $h=\sqrt{r-3/8}$. If a weight $\ell$ of a
+five-contact simplex satisfies
+\[
+        \frac{R\ell}{1-\ell}\le f h ,
+\]
+then $d_5(X)<1$ for $f=1.07$. One may take $f=1.10$ when
+$h\le0.045$.
+\end{proposition}
+\begin{proof}
+Above $\RightStart$ use Proposition~\ref{prop:off}. In the remaining
+range $h<0.078$. Put $\beta=R\ell/(1-\ell)$ and select the four
+other contacts. On a height band $l\le h\le u$, let
+$\epsilon=(f^2-1)u^2$ and $S=\epsilon/(1/4-\sqrt{3\epsilon/2})^2$.
+The bounds of Lemmas~\ref{lem:stability} and~\ref{lem:tangent}
+put the projected sites within $T(S)<1/\sqrt{24}$ of $q_i$.
+As in Proposition~\ref{prop:axial}, their plane height $h'$ satisfies
+$h\le h'\le\beta$. The fifth site can now be tilted. Write it as
+$(w,-t)$ with $t=Rh'/\beta$. Then
+\[
+        R/f\le t\le R,\qquad |w|^2\le r(1-f^{-2}) .
+\]
+For $x=(v,z)$, $Q=|x|^2$, its unit ball gives
+$Q+2tz\le1-r+2|w|\sqrt{Q-z^2}$.
+For any $\eta>0$ and $z_0\in\mathbb R$ it follows that
+\[
+ (1-\eta)Q+2(t+\eta z_0)z
+       \le 1-r+|w|^2/\eta+\eta z_0^2 .
+\]
+This retains a directional constraint even for a fifth site far from
+the normal axis.
+
+Use the four centers $(a q_i,c)$ and the center $(0,b)$ of
+Proposition~\ref{prop:axial}, with the following rational parameters.
+\[
+\begin{array}{c|c|rrr}
+1000h&f&1000a&1000c&1000b\\ \hline
+{[0,20]}&1.10&432&77&-333\\
+{[20,45]}&1.10&443&84&-352\\
+{[45,65]}&1.07&450&80&-360\\
+{[65,78]}&1.07&457&83&-352
+\end{array}
+\]
+For the four contact inequalities use $(1+T(S))^2$ in place of $B$
+and $h'$ in place of $h$. Bound the squared norm of the reference
+site from below by $3/8+l^2$. Separate the signs of $z$ and use the
+outer endpoints for $h'\in[l,fu]$ and $t\in[\sqrt{3/8+l^2}/f,
+\sqrt{3/8+u^2}]$. For the fifth constraint take $(\eta,|z_0|)$
+equal to $(0.17,0),(0.24,0.36),(0.49,0.54),(0.80,0.61)$,
+with $z_0$ of the same sign as $z$. The projection polygons of
+Proposition~\ref{prop:axial} have 25 feasible intersection bases
+on each height band. At all of them the upper bound on
+$z^2+2\sum p_i^2-Q$ is below $-0.002$.
+\end{proof}
+
+\subsection{One support for an asymmetric family of contact metrics}
+
+Fix the weight vector
+\[
+  \mu=(120,140,246,247,247)/1000.
+\]
+At $r=0.376$ it admits eighteen extreme metrics. A partition chosen for one of those simplices
+need not work for the others. We put all the simplices into a common
+frame, bound their supports separately in each tangent direction,
+and use one width measurement to select the partition.
+
+\begin{theorem}\label{th:widthfiber}
+Suppose that $r\ge3/8$ and that five contacts have weights $\mu$
+in some order. Then
+$d_5(X)<0.999751$ throughout their full admissible range
+\[
+       3/8\le r\le286133/760000 .
+\]
+For any five-contact simplex with
+$\max_i|\lambda_i-\mu_i|\le1/50000000$ after relabeling,
+one still has $d_5(X)<1$ for every $r\ge3/8$.
+\end{theorem}
+
+\begin{proof}
+The upper radius follows from Theorem~\ref{th:matching}. Allow $r$ to
+vary in $[3/8,0.3765]$. On each incidence basis the edge weights
+are affine in $r$. Keeping both ends of its nonnegative interval
+gives 39 distinct pairs $(r,G)$, where $G$ is the Gram matrix of
+the four differences $a_i-a_5$. Their convex hull contains all
+feasible pairs by taking convex combinations at each fixed $r$.
+
+Use five reference points with the following rows, in units of
+$10^{-6}$, and subtract their $\mu$-weighted mean to obtain $p_i$.
+\[
+\begin{pmatrix}
+340416&340416&340416&171065\\
+340416&340416&340416&-171065\\
+350878&-356228&-356228&0\\
+-356228&350878&-356228&0\\
+-356228&-356228&350878&0
+\end{pmatrix}.
+\]
+Let $P$ have columns $p_i-p_5$, $1\le i\le4$, and put
+$C=P^{-T}GP^{-1}-I$. Up to an orthogonal transformation the true
+sites are $(I+C)^{1/2}p_i$, since the difference Grams and the
+weighted means agree. The leading minors of $dI\pm C$ are positive
+at the 39 endpoints for $d=0.311$. This gives $\|C\|<d$ throughout.
+
+Take $v$ to be a reference site or $(p_1+p_2)/2$. The true unit
+balls centered at the sites contain $X$. The ball centered at the
+midpoint has radius $\sqrt{1-s/4}$, where $s=|a_1-a_2|^2$.
+The latter assertion follows by averaging the two squared distances.
+Write $a=1$ for a site and $a=\sqrt{1-\min s/4}$ for the midpoint.
+In direction $n$ an upper bound on the support of the corresponding
+ball, uniform over all metrics, is
+\[
+ \max_\nu n^T(I+C_\nu/2)v+
+ |n|\left(a+\frac{d\max_\nu|C_\nu v|}
+                       {2(1+\sqrt{1-d})^2}\right).
+\]
+Here $\nu$ ranges over the endpoints. Indeed the scalar identity for
+the square root gives
+$I+C/2-(I+C)^{1/2}=\tfrac12 C^2(I+(I+C)^{1/2})^{-2}$.
+Both the linear support and the norm $|Cv|$ are bounded by their
+endpoint maxima. The enclosing ball supplies the remaining constraint.
+
+Read $h_X(e_4)$ in this frame. Values at most $0.46$, between $0.46$
+and $0.50$, between $0.50$ and $0.54$, and above $0.54$ select,
+respectively, the upper halfspace, the central slab, the reflected
+slab, and the reflected halfspace of Proposition~\ref{prop:tetra}.
+At shared endpoints either indicated choice is valid.
+The lower bound on the last coordinate follows from
+$h_X(e_4)+h_X(-e_4)\le1$. The rational affine partitions and the
+tangent bounds above give the following certificates. The last
+column rounds the squared diameter upwards.
+\[
+ \begin{array}{lrr}
+ \text{frame and region}&\text{vertices}&d_5(X)^2\\ \hline
+ \text{upper halfspace}&2419&0.988097\\
+ \text{central slab}&3380&0.999398\\
+ \text{reflected upper halfspace}&2438&0.992034\\
+ \text{reflected central slab}&3489&0.999501
+ \end{array}
+\]
+This argument works for any subset of the lens with width at most
+one in the measured direction.
+
+For the neighborhood assertion let $\varepsilon=1/50000000$,
+$t=560\varepsilon$, and write $b_i(\lambda,r)=\lambda_i(1-2r-\lambda_i)$.
+Move $r$ to $r_0=(1-t)r+t(3/8)$ and the degrees to $b(\mu,r_0)$.
+Given true edge weights $w$, seek $w^0=(1-t)w+v$. The required
+degrees of $v$ differ from $t b(\mu,3/8)$ by at most
+$\varepsilon/4$ per coordinate. Indeed $g\in[\max\mu_i-\varepsilon,1/4]$
+and $|g-\mu_i-\lambda_i|\le1/4$.
+At $3/8$ the minimum nominal degree is $0.000741$ and the total
+degree minus twice the largest is $0.002266$. Thus all five required
+degrees are nonnegative and none exceeds the sum of the others.
+The degree criterion gives $v\ge0$. Since $w_{ij}\le1/64$ and the
+largest nominal degree at $3/8$ is $0.0156$, one gets
+\[
+ |w_{ij}-w^0_{ij}|\le
+ \max\{560/64,560(0.0156)+1/4\}\varepsilon .
+\]
+Dividing by $\mu_i\mu_j\ge0.0168$ and allowing for the change of
+denominator changes each squared distance by less than
+$570\varepsilon$.
+
+On $\one^\perp$ the Gram matrices centered at the arithmetic means
+differ in norm by at most $1140\varepsilon$, by double centering
+the squared distances. Each is bounded below by $0.14^2 I$:
+the lower bound in Theorem~\ref{th:matching}, applied to
+$(z_i/\sqrt{\lambda_i})$ for $\sum z_i=0$, is
+$(p-g)/(2\max_i\lambda_i)$, and likewise for $\mu$.
+The Sylvester equation for the difference of square roots gives a
+norm bound $570\varepsilon/0.14$. Multiplying by
+$\|e_i-\lambda\|<1.01$ and allowing for the change of mean puts
+corresponding sites within $E=4200\varepsilon$ in a common frame.
+Here the latter error is below $4\varepsilon$, since the centered
+Gram has trace at most $5r_0\le2$.
+Moreover $R-\sqrt{r_0}\le\varepsilon$ by $r\le(1-\max\mu_i+\varepsilon)/2$.
+Contraction by $(1+E/(1-\sqrt{r_0}))^{-1}$ puts $X$ inside the
+nominal lens and preserves the width bound. Returning to the
+original scale multiplies the preceding diameter bound by at most
+$1+E/0.38$, which gives a value below one.
+\end{proof}
+
 
 \subsection{Three contacts and a transverse projection}
 For three contacts the second plane is essential. If the contacts
@@ -1194,7 +1747,7 @@ diameter bounded by $b_i<1$, the same signs apply after dilating
 about zero. Hence every $R<R_i/\sqrt{b_i}$ is covered, using
 the original template for $R\le R_i$ and first scaling by $R_i/R$
 for $R>R_i$. The minimum of $R_i^2/b_i$ over the thirteen cases is
-$6162498162000/19998023013011$, strictly greater than $\LeftEnd^2$.
+$30838030240000/99998775830997$, strictly greater than $\LeftEnd^2$.
 
 For the second assertion one may forget the signs of three exceptional
 pairs, adding harmless omissions if fewer are exceptional. The
@@ -1426,9 +1979,16 @@ for inspection.
 \smallskip
 \noindent\emph{Metric certificates.}
 The scalar bounds of Section~\ref{sec:matrix} are rounded outwards.
-At each metric leaf, integer cofactors give the intersection of each
-full-rank basis. Retain feasible vertices and check principal minors
-after clearing positive denominators. If there are no feasible vertices,
+For the two-group polytopes in projection space, homogenize the
+inequalities and start with a simplicial cone defined by six
+independent rows and the homogenizing coordinate. Intersect with
+each remaining halfspace in turn. Its new rays come from pairs of
+old rays on opposite sides whose smallest common face has dimension
+two. Such a face contains precisely those two extreme rays, a
+condition tested by the sets of tight rows. Dehomogenizing the
+final rays gives all vertices. For the prescribed-weight family,
+integer cofactors enumerate its five-row projection bases directly.
+All positive-definiteness comparisons use integer principal minors. If there are no feasible vertices,
 boundedness proves emptiness.
 
 \smallskip
@@ -1452,7 +2012,17 @@ to one color are pooled before checking distances. Rounding each
 coordinate down on the $10^{-7}$ grid and adding one grid unit to
 each absolute difference gives an upper bound for every vertex
 pair. Convexity extends the bound to every pair of actual points.
-The regular chamber uses the corresponding linear map from sorted
+For the many comparisons $v^TG^{-1}v<q$, the verifier also uses
+a sufficient integer interval test. Round each of the ten entries
+of the symmetric inverse and each corresponding quadratic monomial
+down after multiplication by $B=2^{24}$, doubling the mixed
+monomials. If $a$ and $f$ are the resulting integer vectors, an
+upper bound on $B^2v^TG^{-1}v$ is
+$a\cdot f+\|a\|_1+\|f\|_1+10$. The strict comparison with
+$B\lfloor Bq\rfloor$ can be made for several vertices in parallel
+in the digits of one integer. The digit width bounds the absolute
+sum in each position; inconclusive cases use the original exact
+adjugate comparison. The regular chamber uses the corresponding linear map from sorted
 gap coordinates and bounds its rounding error in the physical norm.
 
 \smallskip
@@ -1464,7 +2034,10 @@ would have every five-contact simplex containing $B(0,0.0100)$ in
 its interior and at least one weight outside $[0.192,0.208]$.
 Indeed the largest ball about zero in a simplex touches a face at
 a convex combination of four contacts. Apply Proposition~\ref{prop:tetra}
-and Theorem~\ref{th:balanced}. Five-contact sets can also occur
+and Theorem~\ref{th:balanced}. For $r>3/8$, every weight must also
+violate the inequality of Proposition~\ref{prop:tilted}, and every edge
+must have squared length greater than $0.054$ and lie outside the intervals of Corollary~\ref{cor:tube} at the
+corresponding radius gap. Five-contact sets can also occur
 below $3/8$. The unrestricted four-dimensional Borsuk number remains open.\par
 \end{samepage}
 

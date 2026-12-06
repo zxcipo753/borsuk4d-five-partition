@@ -1,28 +1,31 @@
 {
   "title": "Five-partitions of sets in four dimensions with prescribed circumradius",
+  "version": "2.0.0",
+  "publication_date": "2026-12-06",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "publication_date": "2026-12-06",
-  "version": "1.0.0",
+  "access_right": "open",
+  "license": "mit",
   "language": "eng",
-  "license": "CC-BY-4.0",
   "creators": [
     {
       "name": "Peng, Qian",
-      "orcid": "0009-0009-2486-2485"
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": []
     },
     {
       "name": "Wu, Peiwei",
-      "orcid": "0009-0008-3096-1669"
+      "orcid": "0009-0008-3096-1669",
+      "affiliations": []
     }
   ],
-  "description": "We construct partitions of diameter-one sets X in R^4 into five parts of strictly smaller diameter whenever the circumradius R satisfies R < sqrt(6162498162000/19998023013011) = 0.5551174371... or R^2 >= 0.381 (and d_5(X) < 0.99 for R <= 0.5485 or R^2 >= 0.383). In the forced five-contact strip 3/8 < R^2 < 0.381, we characterize all admissible contact metrics as a 162-basis degree polytope, establish sharp common-contraction thresholds and continuous weight neighborhoods for equal and nearly equal contact weights (down to the exact cubic root r_b = 0.3668343270649...), prove sharp minimum-weight and shortest-edge bounds with uniform five-partitions and quantitative stability tubes, construct explicit barriers for line-centered covers, Voronoi cells, signed support templates, and fixed fan portfolios, and determine the exact Voronoi cell diameter (sqrt(10)-sqrt(2))/2 of the four-dimensional regular Reuleaux simplex.",
+  "description": "Version 2.0.0 strengthens the exact rational circumradius criteria guaranteeing that a diameter-one set X in R^4 admits a partition into five parts of diameter strictly below one. The unconditional right cutoff improves to R^2 >= 759/2000 = 0.3795 (R >= 0.6160357133...) via 363 rational free-center matrices across 6,202 terminal boxes, and the left cutoff improves to R < sqrt(30838030240000/99998775830997) ~ 0.5553233991. Additional theorems cover prescribed contact-weight families (9,9,10,11,11)/50 and (120,140,246,247,247)/1000 down to the tetrahedral threshold R^2 = 3/8 (with open neighborhoods), weighted edge contraction down to R^2 = 0.3749 for squared edge length <= 0.05 (and light-pair weight <= 0.2536 at R^2 = 3/8), a 350,000x wider short-edge stability tolerance 3.5e-5, and exact diameter formulas at Jung's bound.",
   "keywords": [
-    "Discrete geometry",
     "Borsuk's problem",
-    "Circumradius",
-    "Contact simplex",
-    "Constant width",
-    "Diameter partition"
-  ]
+    "circumradius",
+    "contact simplex",
+    "constant width",
+    "diameter partition"
+  ],
+  "notes": "Version 2.0.0 lowers the exact rational unconditional right cutoff to R^2 >= 0.3795, sharpens the left cutoff to R < 0.5553233990..., covers two prescribed five-contact families and neighborhoods down to R^2 = 3/8, establishes one-support weight and edge criteria crossing below 3/8 to 0.3749, and enlarges the uniform short-edge tolerance to 3.5e-5."
 }
