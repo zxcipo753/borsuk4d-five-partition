@@ -1,7 +1,7 @@
 {
   "title": "Five-partitions of sets in four dimensions with prescribed circumradius",
-  "version": "3.0.0",
-  "publication_date": "2026-12-06",
+  "version": "3.1.0",
+  "publication_date": "2026-12-07",
   "upload_type": "publication",
   "publication_type": "preprint",
   "access_right": "open",
@@ -19,7 +19,7 @@
       "affiliations": []
     }
   ],
-  "description": "Version 3.0.0 lowers the exact rational large-circumradius threshold for partitioning a unit-diameter subset of R^4 into five parts of diameter strictly below 1 from R^2 >= 759/2000 = 0.3795 to R^2 >= 187/500 = 0.374 (and gives diameter below 0.99 for R^2 >= 189/500 = 0.378), closing the entire forced five-contact interval R^2 > 3/8, the exact endpoint R^2 = 3/8 with arbitrary admissible weights and edge lengths, and both four- and five-contact regimes down to 187/500. When a reflected facet cone fails its edge-deficit diameter test (whose sharp single-cone limit is 5/2 - 3 sqrt(2)/2), the four facet contacts define a tetrahedral polar frame giving a second five-partition of the full contact lens by face height and three ordered horizontal coordinate gaps. The small-radius thresholds are refined to R < 0.5553235065... (diameter < 1) and R < 0.5485079699... (diameter < 0.99).",
+  "description": "A diameter-one subset of Euclidean four-space admits five parts of diameter below one when its circumradius R satisfies R <= 0.5553235072 or R^2 >= 3739/10000 = 0.3739. Diameters below 0.99 hold for R <= 0.5485079705 or R^2 >= 189/500. At large radius the partition covers the whole contact lens. Five contacts are forced for R^2 > 3/8. Both four- and five-contact minimal representations at equality are covered. Regular tetrahedral facets give an interior unit-chord obstruction for 3/8 < R^2 < (5 - 3 sqrt(2))/2 and a closed-cone obstruction at equality. The sufficient pure-cone threshold is 18933983/50000000.",
   "keywords": [
     "Borsuk's problem",
     "circumradius",
@@ -27,5 +27,5 @@
     "constant width",
     "diameter partition"
   ],
-  "notes": "Version 3.0.0 closes the entire forced five-contact range R^2 >= 3/8 and extends the exact rational five-partition threshold down to R^2 >= 187/500 = 0.374 (diameter < 1) and R^2 >= 189/500 = 0.378 (diameter < 0.99) via reflected facet cones paired with a tetrahedral polar-frame partition of the full contact lens, refining the small-radius threshold to R < 0.5553235065..."
+  "notes": "Version 3.1.0 extends the four- and five-contact lens partition from squared circumradius 0.374 down to 0.3739 and raises the included small-radius bounds to 0.5553235072 and 0.5485079705. A facet with a single squared-edge deficit of 0.133 exhibits a unit chord at squared radius 0.373. A separate vertex pair locates the loss in the central outer polytope on the unsplit band [0.3738,0.374]."
 }
